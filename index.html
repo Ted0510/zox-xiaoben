@@ -974,8 +974,8 @@ async function xmDec(url,pin){const b=new Uint8Array(await (await fetch(url,{cac
  const k=await c.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},await c.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
  return c.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))}
 async function xmGate(force){if(!force&&LS.zoxXmasDone)return xmShowRe();const t=await xmNow();if(!t||t<XM_OPEN){if(force)pop('any_04','还没到 12 月 25 日哦，再等等 🎁');return}
- if(!XL){let pin=LS.zoxPin;for(let i=0;i<3&&!XL;i++){if(!pin){const v=await ui('any_19','有一封信要用你的 6 位数密码打开',[{l:'记账的 6 位数密码',v:'',t:'pin',ph:'••••••',need:1}]);if(!v)return;pin=v[0]}
-  try{XL=JSON.parse(new TextDecoder().decode(await xmDec(XMAS.letter,pin)));LS.zoxXmasPin=pin}catch(e){pin=''}}if(!XL)return}
+ if(!XL){let pin=LS.zoxXmasPin||'';for(let i=0;i<5&&!XL;i++){if(!pin){const v=await ui('any_19','哥留了一封信给你 💌',[{l:i>=2?'打不开？去问哥哥要密码 😉':i?'密码不对哦，再试一次':'6 位数密码（不知道的话，去问哥哥 😉）',v:'',t:'pin',ph:'••••••',need:1}]);if(!v){pop('any_19','信还在这里等你～不知道密码就去问哥哥 💌');return}pin=v[0]}
+  try{XL=JSON.parse(new TextDecoder().decode(await xmDec(XMAS.letter,pin)));LS.zoxXmasPin=pin}catch(e){pin=''}}if(!XL){pop('any_19','去问哥哥要密码吧，问到了再打开 App 💌');return}}
  LS.zoxXmasOk='1';xmShowRe();xmasLetter(force)}
 function xmShowRe(){if(!LS.zoxXmasOk)return;$('xmRe').style.display='';const f=$('fest');if(festival()==='xmas'){f.textContent='💌 点这里再看哥的信';f.onclick=()=>xmGate(true)}}
 function xmasLetter(force){xmHeard=false;xmRead=false;

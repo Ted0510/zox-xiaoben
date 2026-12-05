@@ -1,4 +1,4 @@
-// 把圣诞信和录音用阿妹的 6 位数密码加密（AES-256-GCM，密钥用 PBKDF2 跑 60 万次）
+// 把圣诞信和录音用你们自己定的 6 位数密码加密（AES-256-GCM，密钥用 PBKDF2 跑 60 万次）
 // 用法：在 ZØX小本 资料夹里运行  node 加密圣诞信.mjs   然后输入密码（打字不会显示）
 // 读：xmas/信件原文.json（不上传）、audio/xmas.mp3（不上传）
 // 写：xmas/letter.bin、xmas/voice.bin（加密后才上传）
@@ -10,7 +10,7 @@ const ITER = 600000;
 const pin = process.env.XPIN || await new Promise(res => {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
   rl._writeToOutput = s => { if (s.includes('密码')) process.stdout.write(s); };
-  rl.question('阿妹的 6 位数密码：', a => { rl.close(); process.stdout.write('\n'); res(a.trim()); });
+  rl.question('设定圣诞信的 6 位数密码：', a => { rl.close(); process.stdout.write('\n'); res(a.trim()); });
 });
 if (!/^\d{6}$/.test(pin)) { console.log('要 6 位数字'); process.exit(1); }
 
