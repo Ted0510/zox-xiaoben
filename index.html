@@ -107,6 +107,24 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .splash{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;transition:opacity .4s}.splash.out{opacity:0;pointer-events:none}
 .splash img{width:230px;border-radius:40px}.splash b{display:block;text-align:center;font-size:26px;margin-top:10px}.splash b span{color:var(--p)}
 .tip{font-size:11px;color:var(--mute);text-align:center;padding:16px 0 4px}
+/* 紧张感：日常还能用多少 */
+.budget{margin-top:14px;border-radius:24px;padding:16px;position:relative;overflow:hidden;border:1px solid #ffffff1a}
+.budget.ok{background:linear-gradient(135deg,#1f3b33,#2a2440)}.budget.mid{background:linear-gradient(135deg,#4a3a12,#2a2440)}
+.budget.warn{background:linear-gradient(135deg,#5a2a12,#2a2440)}.budget.over{background:linear-gradient(135deg,#6a1530,#2a2440);animation:alarm 1.2s ease-in-out infinite}
+@keyframes alarm{50%{box-shadow:0 0 0 2px #ff4d6d,0 0 30px #ff4d6d66}}
+.budget.warn .left-amt{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.05)}}
+.budget .row1{display:flex;justify-content:space-between;align-items:flex-start}
+.budget .lbl{font-size:12px;color:#ffffffb0;font-weight:700}
+.left-amt{font-size:40px;font-weight:900;letter-spacing:-1px;margin-top:2px;transform-origin:left}.left-amt small{font-size:15px;opacity:.7;margin-right:3px}
+.budget .kid{width:92px;margin:-8px -6px 0 0}
+.meter{height:12px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin-top:10px;position:relative}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.3,1.3,.5,1)}
+.meter b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats3 div{background:#0000002a;border-radius:14px;padding:8px 10px}.stats3 span{display:block;font-size:11px;color:#ffffffa0}.stats3 strong{font-size:16px}
+.warnline{margin-top:10px;font-size:13px;font-weight:800;display:flex;gap:6px;align-items:center}
+.yearline{font-size:12px;color:var(--mute);margin-top:10px;display:flex;justify-content:space-between}
+.sim{display:flex;gap:6px;margin-top:10px}.sim button{flex:1;border:1px dashed #ffffff40;background:none;color:var(--mute);border-radius:10px;padding:6px;font-size:11px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -117,14 +135,22 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 
 <!-- 首页 -->
 <section class="screen on" id="home">
+  <div class="budget" id="budget">
+    <div class="row1"><div><div class="lbl">本月日常 · 还能用</div><div class="left-amt" id="bLeft"></div></div><img class="kid float" id="bKid" data-k="any" src="img/any_04.png"></div>
+    <div class="meter"><i id="bBar"></i><b id="bToday"></b></div>
+    <div class="stats3"><div><span>每天还能花</span><strong id="bDay"></strong></div><div><span>今天已花</span><strong id="bTodaySpent"></strong></div><div><span>还剩</span><strong id="bDays"></strong></div></div>
+    <div class="warnline" id="bMsg"></div>
+    <div class="yearline"><span>今年日常累计 <b id="bYear"></b></span><span>平均每月 <b id="bAvg"></b></span></div>
+    <div class="sim"><button onclick="simSpend(50)">试试：再花 RM50</button><button onclick="simSpend(-50)">撤回</button></div>
+  </div>
   <h2>12 月 · 本月已花</h2>
   <div class="acc" id="acc">
     <div class="card"><img class="kid float" data-k="jewel" src="img/jewel_06.png"><span class="tag" style="background:#a98bff22;color:var(--p)">💳 信用卡</span>
       <div class="amt"><small>RM</small>1,284</div><div class="sub">比上月少 RM96</div>
       <div class="bar"><i style="width:64%;background:var(--p)"></i></div><div class="sub">目标 RM2,000 · 还可以花 RM716</div></div>
     <div class="card"><img class="kid float d1" data-k="any" src="img/any_04.png"><span class="tag" style="background:#ff8a3d22;color:var(--o)">🧾 日常</span>
-      <div class="amt"><small>RM</small>612</div><div class="sub">今天 RM38</div>
-      <div class="bar"><i style="width:41%;background:var(--o)"></i></div><div class="sub">目标 RM1,500 · 还可以花 RM888</div></div>
+      <div class="amt"><small>RM</small>1,268</div><div class="sub">今天 RM38</div>
+      <div class="bar"><i style="width:85%;background:var(--o)"></i></div><div class="sub">目标 RM1,500 · 还可以花 RM232</div></div>
   </div>
   <div class="dots"><i class="on"></i><i></i></div>
   <h2>今日做客 <span style="font-size:12px;color:var(--p);cursor:pointer" onclick="go('fam')">图鉴 ›</span></h2>
@@ -312,7 +338,7 @@ function pick(el){document.querySelectorAll('.cat').forEach(c=>c.classList.remov
 function seg(b,card){mode=card;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('cats').style.display=card?'grid':'none';$('daily').style.display=card?'none':'flex'}
 // 10 记好后小孩从下面跳上来
 function pop(img,txt){$('popImg').src='img/'+img+'.png';$('popTxt').textContent=txt;const p=$('popper');p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),1800)}
-function save(){navigator.vibrate&&navigator.vibrate(30);sfx('ding');const v=amt;closeAdd();amt='0';A.textContent='0';
+function save(){navigator.vibrate&&navigator.vibrate(30);sfx('ding');const v=amt;closeAdd();if(!mode&&+v>0){B.spent+=+v;B.today+=+v;B.year+=+v;renderBudget()}amt='0';A.textContent='0';
  setTimeout(()=>pop(mode?scene:'any_04',mode?'记好了 RM'+v+'！谢谢你～':'日常记好了 RM'+v+'！'),250)}
 
 // 6 彩带 + 庆祝
@@ -361,6 +387,21 @@ function renderQ(){$('qcnt').textContent=got.length+' / '+QUOTES.length;$('qlist
  `<div class="row" style="opacity:.4"><div class="av" style="background:#ffffff10">🔒</div><div class="t">？？？<span>签到收集</span></div></div>`).join('')}
 
 $('musicBtn').textContent=musicOn?'🎵':'🔇';$('sfxSw').textContent=sfxOn?'开 ›':'关 ›';
+// 紧张感：本月日常预算（示意数字，正式版从表格「总览」读）
+const B={budget:1500,spent:1268,today:38,year:15890,month:12};
+function renderBudget(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0),days=end.getDate()-now.getDate()+1;
+ const left=B.budget-B.spent,pct=B.spent/B.budget,perDay=Math.max(0,left/days),passed=(now.getDate()-1)/end.getDate();
+ const st=pct>1?'over':pct>.8?'warn':pct>.5?'mid':'ok',col={ok:'#7EE0C3',mid:'#FFC93C',warn:'#FF8A3D',over:'#FF4D6D'}[st];
+ const kid={ok:'any_04',mid:'any_08',warn:'any_15',over:'any_14'}[st].replace('any_08','any_07');
+ const msg={ok:'🟢 节奏很好，继续保持！',mid:'🟡 已经用了一半，留意一下～',warn:`🟠 只剩 ${Math.round((1-pct)*100)}%，每天最多花 RM${perDay.toFixed(0)}！`,over:`🔴 已经超支 RM${(-left).toFixed(0)}！这个月先忍一下 😣`}[st];
+ const ahead=pct>passed+.1?` · 比时间进度快了 ${Math.round((pct-passed)*100)}%`:'';
+ $('budget').className='budget '+st;$('bLeft').innerHTML=`<small>RM</small>${left<0?'-':''}${Math.abs(left).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}`;$('bLeft').style.color=col;
+ $('bBar').style.width=Math.min(100,pct*100)+'%';$('bBar').style.background=col;$('bToday').style.left=(passed*100)+'%';
+ $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+B.today;$('bDays').textContent=days+' 天';
+ $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
+ $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
+function simSpend(v){B.spent+=v;B.today+=v;B.year+=v;renderBudget();if(v>0){navigator.vibrate&&navigator.vibrate(B.spent>B.budget?[60,40,60]:20);sfx(B.spent>B.budget?'boing':'coin')}}
+renderBudget();
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
