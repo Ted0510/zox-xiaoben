@@ -104,6 +104,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .sign .box{width:300px;background:linear-gradient(160deg,#3a2f60,#2a2440);border:1px solid #ffffff22;border-radius:28px;padding:20px;text-align:center;animation:bub .5s cubic-bezier(.3,1.5,.5,1)}
 .sign .box img{width:170px;margin:auto}.sign q{display:block;font-size:16px;font-weight:700;line-height:1.5;margin:8px 0}.sign q:before,.sign q:after{content:""}
 .sign small{color:var(--mute);font-size:12px}
+.fm label{display:block;text-align:left;font-size:12px;font-weight:700;color:var(--y);margin:10px 4px 4px}.fm input{width:100%;box-sizing:border-box;border:2px solid #ffffff22;border-radius:16px;padding:12px 14px;font-size:17px;font-weight:700;background:#1E1A2E;color:var(--ink);outline:none;font-family:inherit}.fm input:focus{border-color:var(--y);box-shadow:0 0 0 4px #ffc93c33}.fm .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.fm .chips button{border:none;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700;background:#ffffff14;color:var(--ink);cursor:pointer}.fm .err{color:#FF4D6D;font-size:12px;min-height:16px;margin-top:6px}
 .splash{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;transition:opacity .4s}.splash.out{opacity:0;pointer-events:none}
 .splash img{width:230px;border-radius:40px}.splash b{display:block;text-align:center;font-size:26px;margin-top:10px}.splash b span{color:var(--p)}
 .tip{font-size:11px;color:var(--mute);text-align:center;padding:16px 0 4px}
@@ -252,6 +253,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 <div class="cele" id="cele" onclick="this.classList.remove('on')"><div class="box"><img id="celeImg" src="img/lumi_19.png"><b id="celeT">存满了！</b><p>点一下继续</p></div></div>
 <div class="sign" id="sign"><div class="box"><small id="signD">12 月 5 日 · 今日签到</small><img id="signImg" src="img/any_01.png"><q id="signQ"></q><small id="signWho"></small><button class="cta" onclick="takeSign()">收下 ✨</button></div></div>
 <div class="sign" id="ask"><div class="box"><img id="askImg" src="img/lumi_18.png" style="width:130px"><q id="askT" style="font-size:16px"></q><small id="askS"></small><div style="display:flex;gap:8px"><button class="cta ghost" onclick="$('ask').classList.remove('on')">取消</button><button class="cta" id="askOk">确定</button></div></div></div>
+<div class="sign fm" id="form"><div class="box"><img id="fmImg" src="img/any_17.png" style="width:110px"><q id="fmT" style="font-size:16px"></q><div id="fmBody"></div><div class="err" id="fmErr"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="fmNo">取消</button><button class="cta" id="fmOk">好了 ✓</button></div></div></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
 </div>
 
@@ -350,11 +352,20 @@ async function syncNow(silent){if(!LS.zoxPin){if(!silent)askPin();renderSync();r
   D={records:r.records,jars:r.jars,jarMoves:r.jarMoves,salary:r.salary,settings:r.settings};persist();syncState='ok';
   lastSync=new Date().toLocaleString('zh',{hour12:false});LS.zoxLast=lastSync;renderAll()}
  catch(e){syncState='offline';renderSync()}}
-function askPin(){const p=prompt('输入你在 Apps Script 设的 6 位数密码',LS.zoxPin||'');if(p===null)return;LS.zoxPin=p.trim();syncState='';renderSync();syncNow()}
+async function askPin(){const v=await ui('jewA_06','输入你的 6 位数密码',[{l:'在 Apps Script 设的密码',v:LS.zoxPin||'',t:'pin',ph:'••••••',need:1}]);if(!v)return;LS.zoxPin=v[0];syncState='';renderSync();syncNow()}
 function renderSync(){const t=!LS.zoxPin?'还没连接 · 点这里输入密码':syncState==='pin'?'密码错误 · 点这里重新输入':syncState==='offline'?`没网络 · ${OUT.length} 笔等着上传，有网会自动补上`:
  syncState.startsWith('err')?'同步出错：'+syncState.slice(4):OUT.length?`上传中… 还有 ${OUT.length} 笔`:lastSync?'已同步 · '+lastSync:'连接中…';
  $('syncTxt').textContent=t;$('syncTip').textContent='☁️ '+t}
 
+// 卡通风输入弹窗：ui(小孩图, 标题, [{l:标签, v:默认值, t:'num'|'text'|'date'|'pin', ph:提示, chips:[快捷值]}]) → 返回填好的值，取消返回 null
+function ui(img,title,fields){return new Promise(res=>{$('fmImg').src='img/'+img+'.png';$('fmT').textContent=title;$('fmErr').textContent='';
+ $('fmBody').innerHTML=fields.map((f,i)=>`<label>${f.l}</label><input id="fm${i}" ${f.t==='date'?'type="date"':f.t==='num'?'inputmode="decimal"':f.t==='pin'?'inputmode="numeric" maxlength="6" type="password"':'type="text"'} placeholder="${f.ph||''}">${f.chips?`<div class="chips">${f.chips.map(c=>`<button onclick="$('fm${i}').value='${c}';sfx('key')">${c}</button>`).join('')}</div>`:''}`).join('');
+ fields.forEach((f,i)=>$('fm'+i).value=f.v??'');$('form').classList.add('on');sfx('sparkle');setTimeout(()=>{const e=$('fm0');e&&e.focus()},250);
+ const done=v=>{$('form').classList.remove('on');res(v)};
+ $('fmNo').onclick=()=>done(null);
+ $('fmOk').onclick=()=>{const v=fields.map((f,i)=>$('fm'+i).value.trim());const bad=fields.findIndex((f,i)=>f.need&&(f.t==='num'?!(+v[i]>0):!v[i]));
+  if(bad>=0){$('fmErr').textContent='请填「'+fields[bad].l+'」';sfx('boing');return}done(v)};
+ $('fmBody').onkeydown=e=>{if(e.key==='Enter')$('fmOk').click()}})}
 // 计算
 const live=()=>D.records.filter(r=>!(r.void===true||r.void==='TRUE'));
 const goal=k=>+D.settings[k]||0;
@@ -414,12 +425,12 @@ function move(id,v,action,reason){const j=J(id),m={date:ymd(new Date()),jarId:id
  D.jarMoves.push(m);persist();queue({action:'jarMove',rows:[m]});renderAll()}
 function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');
  if(g&&before<g&&jarSaved(j)>=g)setTimeout(()=>celebrate(jarLook(j).who+'_19',j.name+' 存满了！'),300);else pop(jarLook(j).who+'_04',j.name+' 存入 RM'+rm0(v)+'！')}
-function depAsk(id){const v=+prompt('存入多少？(RM)');if(v>0)dep(id,v)}
-function withdraw(id){const v=+prompt('取出多少？(RM)');if(!(v>0))return;const why=prompt('取出原因（例：付车保险）')||'';move(id,-v,'取出',why);pop(jarLook(J(id)).who+'_18','取出 RM'+rm0(v))}
-function editJar(id){const j=J(id),g=prompt(j.name+' 的目标金额 (RM)',j.goal||'');if(g===null)return;const d=prompt('截止日期（例：2027-06-30，可留空）',j.due||'');
- const f=prompt('每次固定存多少 (RM)',j.fixed||'');j.goal=+g||'';j.due=(d||'').trim();if(f!==null)j.fixed=+f||'';persist();queue({action:'jarSave',jar:j});renderAll()}
-function newJar(){const n=(prompt('新罐子的名字')||'').trim();if(!n)return;const j={id:'jar-'+uid(),name:n,goal:'',due:'',fixed:'',who:'Lumi',status:'进行中',opened:ymd(new Date()),look:BYNAME[n]};
- D.jars.push(j);persist();queue({action:'jarSave',jar:j});editJar(j.id);pop('lumi_04','新罐「'+n+'」开好了！')}
+async function depAsk(id){const j=J(id),v=await ui(jarLook(j).who+'_04','存进「'+j.name+'」',[{l:'存入多少 (RM)',t:'num',ph:'例：200',chips:[50,100,200,500],need:1}]);if(v)dep(id,+v[0])}
+async function withdraw(id){const j=J(id),v=await ui(jarLook(j).who+'_18','从「'+j.name+'」取出',[{l:'取出多少 (RM)',t:'num',ph:'例：1200',need:1},{l:'取出原因',ph:'例：付车保险',chips:['付保险','急用','换罐'],need:1}]);if(!v)return;move(id,-v[0],'取出',v[1]);pop(jarLook(j).who+'_18','取出 RM'+rm0(v[0]))}
+async function editJar(id){const j=J(id),v=await ui(jarLook(j).who+'_17','设定「'+j.name+'」',[{l:'目标金额 (RM)',v:j.goal||'',t:'num',ph:'例：1800'},{l:'截止日期',v:j.due||'',t:'date'},{l:'每次固定存 (RM)',v:j.fixed||'',t:'num',ph:'例：150',chips:[80,100,120,150]}]);
+ if(!v)return;j.goal=+v[0]||'';j.due=v[1];j.fixed=+v[2]||'';persist();queue({action:'jarSave',jar:j});renderAll();pop(jarLook(j).who+'_04','设好了！一起存～')}
+async function newJar(){const v=await ui('lumi_17','开一个新罐',[{l:'罐子名字',ph:'例：旅行',chips:['旅行','红包','新手机'],need:1}]);if(!v)return;const n=v[0];const j={id:'jar-'+uid(),name:n,goal:'',due:'',fixed:'',who:'Lumi',status:'进行中',opened:ymd(new Date()),look:BYNAME[n]};
+ D.jars.push(j);persist();queue({action:'jarSave',jar:j});renderAll();editJar(j.id)}
 function renew(id){const j=J(id);ask(jarLook(j).who+'_18','确定把「'+j.name+'」换新罐吗？','旧罐会移到「已完成」',()=>doRenew(id))}
 function ask(img,t,sub,ok){$('askImg').src='img/'+img+'.png';$('askT').textContent=t;$('askS').textContent=sub;$('ask').classList.add('on');$('askOk').onclick=()=>{$('ask').classList.remove('on');ok()}}
 function doRenew(id){const o=J(id),nj=Object.assign({},o,{id:'jar-'+uid(),status:'进行中',opened:ymd(new Date()),due:'',look:o.look||BYNAME[o.name]});
@@ -438,13 +449,13 @@ function renderSal(){$('salT').textContent=(new Date().getMonth()+1)+' 月工资
 function saveSal(){salNoteV=$('salNote').value;const m=curM(),rows=[{item:'到手',amount:pay,paid:false,note:salNoteV,id:m+'-pay'}].concat(sal.map(s=>({item:s[0],amount:s[1],paid:!!s[2],note:'',id:m+'-'+s[0]})));
  D.salary=D.salary.filter(r=>String(r.month).slice(0,7)!==m).concat(rows.map(r=>Object.assign({month:m},r)));persist();queue({action:'salary',month:m,rows});renderSal()}
 function tick(i){sal[i][2]^=1;saveSal();if(sal.every(s=>s[2]))celebrate('anyB_04','这个月全部付清啦！')}
-function editSal(i){const v=prompt(sal[i][0]+' 这个月多少 (RM)',sal[i][1]);if(v===null)return;sal[i][1]=+v||0;saveSal()}
-function editPay(){const v=prompt('这个月到手多少 (RM)',pay||'');if(v===null)return;pay=+v||0;saveSal()}
+async function editSal(i){const v=await ui('anyA_17',sal[i][0],[{l:'这个月多少 (RM)',v:sal[i][1]||'',t:'num',ph:'例：300'}]);if(!v)return;sal[i][1]=+v[0]||0;saveSal()}
+async function editPay(){const v=await ui('anyA_17','这个月工资',[{l:'到手多少 (RM)',v:pay||'',t:'num',ph:'例：4200',need:1}]);if(!v)return;pay=+v[0]||0;saveSal()}
 function unlock(){$('lockView').style.display='none';$('salView').style.display='block';loadSal();renderSal()}
 
 // 设置：目标
-function editGoal(){const c=prompt('信用卡每月目标 (RM)',goal(GK_C)||'');if(c===null)return;const d=prompt('日常每月目标 (RM)',goal(GK_D)||'');
- D.settings[GK_C]=+c||'';queue({action:'setting',key:GK_C,value:+c||''});if(d!==null){D.settings[GK_D]=+d||'';queue({action:'setting',key:GK_D,value:+d||''})}persist();renderAll()}
+async function editGoal(){const v=await ui('any_17','每月目标',[{l:'💳 信用卡每月目标 (RM)',v:goal(GK_C)||'',t:'num',ph:'例：2000'},{l:'🧾 日常每月目标 (RM)',v:goal(GK_D)||'',t:'num',ph:'例：1500'}]);if(!v)return;
+ [[GK_C,v[0]],[GK_D,v[1]]].forEach(([k,x])=>{D.settings[k]=+x||'';queue({action:'setting',key:k,value:+x||''})});persist();renderAll();pop('any_04','目标设好了！')}
 
 // 统计
 let statOff=0;function statM(d){statOff=Math.min(0,statOff+d);renderStats()}
