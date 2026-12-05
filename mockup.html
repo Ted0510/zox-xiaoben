@@ -761,7 +761,7 @@ function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft
  $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
-renderAll();syncNow(true);setInterval(checkRemind,60000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderAll();syncNow(true);setInterval(checkRemind,60000);addEventListener('online',()=>{syncNow(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(true)});setInterval(()=>{if(OUT.length&&navigator.onLine!==false)flush()},30000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(()=>peekSay('any_04',idleDays()>=2?'你终于来了！我好想你 🥺':'嗨～我是 Any，今天一起记账！',3500),2600);setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
