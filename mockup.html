@@ -246,6 +246,7 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
     <div class="card" style="display:flex;align-items:center"><div style="flex:1"><div class="sub">到手</div><div class="amt" onclick="editPay()" style="cursor:pointer"><small>RM</small><span id="payAmt">0</span> ✏️</div><div class="sub">自动带入上个月的分配，点金额可修改</div></div><img class="kid" data-k="anyA" src="img/anyA_17.png" style="width:86px"></div>
     <h2>分配（打勾 = 已付）</h2>
     <div class="card list sal" id="salList"></div>
+    <button class="cta ghost" style="margin-top:10px" onclick="addSalItem()">＋ 加一项</button>
     <div class="left"><div><div style="font-size:12px;color:var(--mute)">分完剩余</div><b id="left">RM0</b></div><img class="kid" data-k="anyB" src="img/anyB_19.png"></div>
     <input class="note" id="salNote" placeholder="本月备注，例：多了奖金 RM300" onchange="saveSal()">
   </div>
@@ -493,10 +494,14 @@ function loadSal(){const m=curM(),rows=D.salary.filter(r=>String(r.month).slice(
  const get=n=>src.find(r=>r.item===n);pay=+((get('到手')||{}).amount)||0;salNoteV=rows.length?((get('到手')||{}).note||''):'';
  sal=items.map(n=>{const r=get(n);return [n,+(r&&r.amount)||0,!carry&&r&&(r.paid===true||r.paid==='TRUE')?1:0]})}
 function renderSal(){$('salT').textContent=(new Date().getMonth()+1)+' 月工资';$('payAmt').textContent=rm0(pay);$('salNote').value=salNoteV;
- $('salList').innerHTML=sal.map((s,i)=>`<div class="row"><div class="chk ${s[2]?'on':''}" onclick="tick(${i})">${s[2]?'✓':''}</div><div class="t">${s[0]}</div><div class="m" onclick="editSal(${i})">RM${rm0(s[1])} ✏️</div></div>`).join('');
+ $('salList').innerHTML=sal.map((s,i)=>`<div class="row"><div class="chk ${s[2]?'on':''}" onclick="tick(${i})">${s[2]?'✓':''}</div><div class="t">${s[0]}</div><div class="m" onclick="editSal(${i})">RM${rm0(s[1])} ✏️</div><div onclick="delSalItem(${i})" style="padding:6px 2px 6px 10px;color:var(--mute);cursor:pointer">✕</div></div>`).join('');
  $('left').textContent='RM'+rm0(pay-sal.reduce((a,s)=>a+s[1],0))}
 function saveSal(){salNoteV=$('salNote').value;const m=curM(),rows=[{item:'到手',amount:pay,paid:false,note:salNoteV,id:m+'-pay'}].concat(sal.map(s=>({item:s[0],amount:s[1],paid:!!s[2],note:'',id:m+'-'+s[0]})));
  D.salary=D.salary.filter(r=>String(r.month).slice(0,7)!==m).concat(rows.map(r=>Object.assign({month:m},r)));persist();queue({action:'salary',month:m,rows});renderSal()}
+function salItemsSave(){const v=sal.map(x=>x[0]).join(',');D.settings['工资分配项目']=v;queue({action:'setting',key:'工资分配项目',value:v});saveSal()}
+async function addSalItem(){const v=await ui('anyA_17','加一项工资分配',[{l:'项目名字',ph:'例：旅行基金',chips:['电费','水费','手机','保养车'],need:1},{l:'这个月多少 (RM)',t:'num',ph:'例：100'}]);if(!v)return;
+ if(sal.some(x=>x[0]===v[0])){pop('anyA_15','已经有「'+v[0]+'」了');return}sal.push([v[0],+v[1]||0,0]);salItemsSave();pop('anyA_04','加好了「'+v[0]+'」！')}
+function delSalItem(i){const n=sal[i][0];ask('anyA_15','删掉「'+n+'」这一项？','以后每个月都不会再出现，之前月份的记录会保留',()=>{sal.splice(i,1);salItemsSave();pop('anyA_04','「'+n+'」删掉了')})}
 function tick(i){sal[i][2]^=1;saveSal();if(sal.every(s=>s[2]))celebrate('anyB_04','这个月全部付清啦！')}
 async function editSal(i){const v=await ui('anyA_17',sal[i][0],[{l:'这个月多少 (RM)',v:sal[i][1]||'',t:'num',ph:'例：300'}]);if(!v)return;sal[i][1]=+v[0]||0;saveSal()}
 async function editPay(){const v=await ui('anyA_17','这个月工资',[{l:'到手多少 (RM)',v:pay||'',t:'num',ph:'例：4200',need:1}]);if(!v)return;pay=+v[0]||0;saveSal()}
