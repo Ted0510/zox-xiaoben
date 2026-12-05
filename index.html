@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E1A2E">
+<title>ZØX小本 · 界面稿</title>
+<style>
+:root{--y:#FFC93C;--o:#FF8A3D;--p:#A98BFF;--pk:#FF6F9C;--bg:#1E1A2E;--card:#2A2440;--card2:#332C4D;--line:#3B3456;--ink:#F4F1FF;--mute:#A39BBF}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:#120f1c;color:var(--ink);display:flex;justify-content:center;overflow-x:hidden}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+.phone{width:100%;max-width:400px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:100px;overflow:hidden}
+.phone:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background:url(img/any_01.png) 0 0/74px,url(img/jewel_01.png) 124px 96px/74px,url(img/lumi_01.png) 248px 190px/74px}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 12%,#fff8,transparent),radial-gradient(1px 1px at 70% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff5,transparent),radial-gradient(1px 1px at 85% 75%,#fff6,transparent),radial-gradient(1px 1px at 10% 85%,#fff5,transparent);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.4}}
+header,.greet,.screen{position:relative}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo b{color:var(--p)}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;cursor:pointer}
+.greet{display:flex;align-items:center;gap:8px;padding:0 20px;font-size:13px;color:var(--mute)}.greet img{width:34px}
+.screen{display:none;padding:0 20px;animation:in .3s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:15px;color:var(--mute);font-weight:600;margin:18px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;display:inline-block}
+.amt{font-size:32px;font-weight:800;margin-top:12px;letter-spacing:-.5px}.amt small{font-size:13px;font-weight:600;color:var(--mute);margin-right:2px}
+.sub{font-size:12px;color:var(--mute);margin-top:4px}
+.bar{height:8px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.acc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.acc::-webkit-scrollbar{display:none}
+.acc .card{flex:0 0 84%;scroll-snap-align:center;position:relative;overflow:visible}
+.acc .kid{position:absolute;right:6px;top:4px;width:86px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.dots i{width:6px;height:6px;border-radius:9px;background:#ffffff30;transition:.3s}.dots i.on{width:16px;background:var(--p)}
+.hide .amt,.hide .m,.hide #left{filter:blur(7px)}
+.room{background:linear-gradient(135deg,#3a2f1a,#2d2450 60%,#3a2346);border:1px solid #ffffff14}
+.room .who{display:flex;justify-content:space-around;align-items:flex-end;padding-top:44px}
+.room .who>div{text-align:center;font-size:11px;font-weight:700;color:var(--mute);position:relative;width:31%}.room .who img{width:96px;margin:auto}
+.bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#2a2440;font-size:11px;font-weight:700;padding:6px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 12px #0004;animation:bub .35s cubic-bezier(.3,1.6,.5,1)}
+.bubble:after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+@keyframes bub{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.float{animation:bob 2.6s ease-in-out infinite}.d1{animation-delay:.5s}.d2{animation-delay:1s}@keyframes bob{50%{transform:translateY(-6px)}}
+.kid{cursor:pointer}
+.jump{animation:jump .55s cubic-bezier(.3,1.6,.5,1)!important}@keyframes jump{30%{transform:translateY(-22px) scale(1.08,.94)}60%{transform:translateY(0) scale(.94,1.06)}}
+.heart{position:fixed;pointer-events:none;font-size:20px;z-index:30;animation:heart 1s ease-out forwards}@keyframes heart{to{transform:translate(var(--dx),-90px) scale(1.4);opacity:0}}
+.list .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.list .row:last-child{border:none}
+.av{width:42px;height:42px;border-radius:14px;flex:none;overflow:hidden;display:grid;place-items:center}.av img{width:46px}
+.row .t{flex:1;font-size:14px;font-weight:600}.row .t span{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px}
+.row .m{font-weight:700;font-size:14px}
+nav{position:fixed;bottom:0;width:100%;max-width:400px;background:#241f38ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:none;border:none;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:64px}
+nav button img{width:30px;height:30px;object-fit:cover;object-position:top;border-radius:50%;filter:grayscale(1);opacity:.5;transition:.2s}
+nav button.on{color:var(--ink);font-weight:700}nav button.on img{filter:none;opacity:1;transform:scale(1.12)}
+nav .add{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;font-size:30px;margin-top:-28px;box-shadow:0 6px 20px #a98bff66;justify-content:center}
+button,.cat,.pill,.kid,.f{transition:transform .15s}
+button:active,.cat:active,.f:active{transform:scale(.92)}
+.seg{display:flex;background:#ffffff10;border-radius:14px;padding:4px;margin-top:6px}.seg button{flex:1;border:none;background:none;padding:10px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}.seg button.on{background:var(--card2);color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 0 8px;text-align:center;font-size:13px;font-weight:700;cursor:pointer}.cat img{width:64px;margin:auto}.cat.on{border-color:var(--p);background:#3a2f60}
+.daily{display:flex;align-items:center;gap:10px;margin-top:12px}.daily img{width:64px}
+.big{font-size:42px;font-weight:800;text-align:center;margin:14px 0 4px;letter-spacing:-1px}.big small{font-size:20px;color:var(--mute)}
+input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:15px;background:var(--card);color:var(--ink);margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.keys button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;font-size:20px;font-weight:600;cursor:pointer}
+.cta{width:100%;border:none;border-radius:16px;padding:16px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--pk));color:#fff}
+.cta.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+#add{display:block!important;position:fixed;left:0;right:0;bottom:0;max-width:400px;margin:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:6px 20px 22px;box-shadow:0 -10px 40px #0008;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,1.2,.5,1);z-index:8;max-height:92vh;overflow:auto}
+#add.on{transform:none;animation:none}#add .grab{width:40px;height:5px;border-radius:9px;background:#ffffff30;margin:6px auto 0}
+.mask{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:.3s;z-index:7}.mask.on{opacity:1;pointer-events:auto}
+.datechip{display:inline-block;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 10px;margin-top:10px}
+.jar{display:flex;gap:12px;align-items:center;margin-bottom:12px;position:relative}
+.jar .pic{width:86px;flex:none;position:relative}
+.jar .info{flex:1;min-width:0}.jar .nm{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}.jar .nm em{font-style:normal;font-size:12px;color:var(--mute);font-weight:500}
+.jar .btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pill{border:none;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;background:#ffffff14;color:var(--ink)}
+.pill.fix{background:var(--y);color:#2a2440}.pill.new{background:none;border:1.5px solid #ffffff50}
+.full{background:#ffc93c22;color:var(--y);font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px}
+.glow{box-shadow:0 0 0 2px var(--y),0 0 26px #ffc93c55}
+.lock{text-align:center;padding:30px 10px}.lock img{width:150px;margin:0 auto 6px}
+.sal .row .chk{width:24px;height:24px;border-radius:8px;border:2px solid #ffffff40;display:grid;place-items:center;font-size:13px;color:#fff;cursor:pointer;flex:none}.sal .row .chk.on{background:var(--o);border-color:var(--o)}
+.left{display:flex;justify-content:space-between;align-items:center;background:#ffffff0d;border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:12px}.left b{font-size:22px;color:var(--y)}.left img{width:60px}
+.month{display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;margin-top:14px}.month button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:32px;height:32px;border-radius:10px;cursor:pointer}
+.famrow{display:flex;gap:6px;align-items:center;margin-bottom:8px;border-radius:18px;padding:8px 10px;background:var(--card);border:1px solid var(--line)}
+.famrow img{width:54px}.famrow b{font-size:12px;width:58px;flex:none}
+.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f{perspective:600px;cursor:pointer;height:104px}.f .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.f.open .in{transform:rotateY(180deg)}
+.f .fr,.f .bk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.f .fr{background:repeating-linear-gradient(45deg,#2a2440,#2a2440 8px,#312a4b 8px,#312a4b 16px);border:1px dashed #ffffff30;color:var(--mute);font-size:26px}
+.f .fr span{font-size:10px;margin-top:4px}
+.f .bk{background:var(--card2);border:1px solid var(--line);transform:rotateY(180deg)}.f .bk img{width:70px}
+/* 10 记好后小孩从下面跳上来 */
+.popper{position:fixed;left:50%;bottom:-260px;transform:translateX(-50%);z-index:12;transition:bottom .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none;text-align:center}
+.popper.on{bottom:70px}.popper img{width:190px;margin:auto}
+.popper .bubble{position:relative;left:auto;bottom:auto;transform:none;display:inline-block;font-size:14px;margin-bottom:6px}
+/* 13 换页小孩跑过 */
+.runner{position:fixed;bottom:78px;left:-120px;width:96px;z-index:5;pointer-events:none}
+.runner.go{animation:run 1.1s ease-in-out forwards}@keyframes run{0%{left:-120px}20%{transform:translateY(-14px)}40%{transform:none}60%{transform:translateY(-14px)}80%{transform:none}100%{left:110%}}
+/* 6 彩带 */
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:40;pointer-events:none;border-radius:2px;animation:fall var(--t) linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.cele{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:#0007;opacity:0;pointer-events:none;transition:.3s}.cele.on{opacity:1;pointer-events:auto}
+.cele .box{text-align:center;transform:scale(.6);transition:.4s cubic-bezier(.3,1.6,.5,1)}.cele.on .box{transform:none}.cele img{width:230px;margin:auto}.cele b{display:block;font-size:22px;margin-top:6px}.cele p{color:var(--mute);margin-top:4px;font-size:14px}
+/* 16 签到 */
+.sign{position:fixed;inset:0;z-index:25;background:#000a;display:none;place-items:center}.sign.on{display:grid}
+.sign .box{width:300px;background:linear-gradient(160deg,#3a2f60,#2a2440);border:1px solid #ffffff22;border-radius:28px;padding:20px;text-align:center;animation:bub .5s cubic-bezier(.3,1.5,.5,1)}
+.sign .box img{width:170px;margin:auto}.sign q{display:block;font-size:16px;font-weight:700;line-height:1.5;margin:8px 0}.sign q:before,.sign q:after{content:""}
+.sign small{color:var(--mute);font-size:12px}
+.splash{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;place-items:center;transition:opacity .4s}.splash.out{opacity:0;pointer-events:none}
+.splash img{width:230px;border-radius:40px}.splash b{display:block;text-align:center;font-size:26px;margin-top:10px}.splash b span{color:var(--p)}
+.tip{font-size:11px;color:var(--mute);text-align:center;padding:16px 0 4px}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="stars"></div>
+<header><div class="logo">ZØX<b>小本</b></div><div style="display:flex;gap:8px"><div class="icon-btn" id="musicBtn" onclick="setMusic(!musicOn)">🔇</div><div class="icon-btn" onclick="go('salary')">🔒</div><div class="icon-btn" onclick="document.body.classList.toggle('hide')">👁️</div></div></header>
+<div class="greet" id="greet"></div>
+
+<!-- 首页 -->
+<section class="screen on" id="home">
+  <h2>12 月 · 本月已花</h2>
+  <div class="acc" id="acc">
+    <div class="card"><img class="kid float" data-k="jewel" src="img/jewel_06.png"><span class="tag" style="background:#a98bff22;color:var(--p)">💳 信用卡</span>
+      <div class="amt"><small>RM</small>1,284</div><div class="sub">比上月少 RM96</div>
+      <div class="bar"><i style="width:64%;background:var(--p)"></i></div><div class="sub">目标 RM2,000 · 还可以花 RM716</div></div>
+    <div class="card"><img class="kid float d1" data-k="any" src="img/any_04.png"><span class="tag" style="background:#ff8a3d22;color:var(--o)">🧾 日常</span>
+      <div class="amt"><small>RM</small>612</div><div class="sub">今天 RM38</div>
+      <div class="bar"><i style="width:41%;background:var(--o)"></i></div><div class="sub">目标 RM1,500 · 还可以花 RM888</div></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i></div>
+  <h2>今日做客 <span style="font-size:12px;color:var(--p);cursor:pointer" onclick="go('fam')">图鉴 ›</span></h2>
+  <div class="card room">
+    <div class="who">
+      <div><span class="bubble" id="b0"></span><img class="kid float" data-k="jewA" src="img/s_veg.png">买菜</div>
+      <div><span class="bubble" id="b1"></span><img class="kid float d1" data-k="any" src="img/any_04.png">日常</div>
+      <div><span class="bubble" id="b2"></span><img class="kid float d2" data-k="lumi" src="img/lumi_04.png">存钱</div>
+    </div>
+  </div>
+  <h2>最近记录</h2>
+  <div class="card list">
+    <div class="row"><div class="av" style="background:#a98bff22"><img src="img/s_veg.png"></div><div class="t">买菜<span>信用卡 · 今天 18:20</span></div><div class="m">-RM46.80</div></div>
+    <div class="row"><div class="av" style="background:#ff8a3d22"><img src="img/any_04.png"></div><div class="t">停车 + 咖啡<span>日常 · 今天 09:12</span></div><div class="m">-RM12.00</div></div>
+    <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumA_04.png"></div><div class="t">存入 车保险<span>存钱罐 · 昨天</span></div><div class="m" style="color:var(--y)">+RM100</div></div>
+    <div class="row"><div class="av" style="background:#a98bff22"><img src="img/s_fuel.png"></div><div class="t">打油<span>信用卡 · 昨天</span></div><div class="m">-RM80.00</div></div>
+  </div>
+  <div class="tip">界面稿 · 点一下小孩试试看 👆</div>
+</section>
+
+<!-- 记一笔 -->
+<div class="mask" id="mask" onclick="closeAdd()"></div>
+<section class="screen" id="add">
+  <div class="grab"></div>
+  <h2>记一笔</h2>
+  <div class="seg"><button class="on" onclick="seg(this,0)">🧾 日常</button><button onclick="seg(this,1)">💳 信用卡</button></div>
+  <span class="datechip">📅 今天 12/5 ›</span>
+  <div id="cats" class="cats" style="display:none">
+    <div class="cat on" data-s="s_fuel" data-w="jewB" onclick="pick(this)"><img src="img/s_fuel.png">打油</div>
+    <div class="cat" data-s="s_veg" data-w="jewA" onclick="pick(this)"><img src="img/s_veg.png">买菜</div>
+    <div class="cat" data-s="s_shop" data-w="jewel" onclick="pick(this)"><img src="img/s_shop.png">购物</div>
+    <div class="cat" data-s="s_eat" data-w="jewel" onclick="pick(this)"><img src="img/s_eat.png">吃饭</div>
+  </div>
+  <div class="daily" id="daily"><img src="img/any_17.png"><input class="note" style="margin:0" placeholder="写点什么，例：停车 + 咖啡"></div>
+  <div class="big"><small>RM </small><span id="amt">0</span></div>
+  <div class="keys" id="keys"></div>
+  <button class="cta" onclick="save()">记好了 ✓</button>
+</section>
+
+<!-- 存钱罐 -->
+<section class="screen" id="jars">
+  <h2>存钱罐 <span style="color:var(--y);cursor:pointer">＋ 开新罐</span></h2>
+  <div id="jarList"></div>
+  <h2>已完成</h2>
+  <div class="card list"><div class="row"><div class="av" style="background:#ffffff10;opacity:.6"><img src="img/lumA_19.png"></div><div class="t">车保险 2025<span>RM1,200 · 2025/11 完成</span></div><div class="m" style="color:var(--mute)">✓</div></div></div>
+</section>
+
+<!-- 工资 -->
+<section class="screen" id="salary">
+  <div id="lockView" class="lock"><img class="kid float" data-k="anyA" src="img/anyA_17.png"><h2 style="justify-content:center">工资分配</h2><button class="cta" style="max-width:220px" onclick="unlock()">点我打开 🔒</button></div>
+  <div id="salView" style="display:none">
+    <h2>12 月工资</h2>
+    <div class="card" style="display:flex;align-items:center"><div style="flex:1"><div class="sub">到手</div><div class="amt"><small>RM</small>4,200</div><div class="sub">自动带入上个月的分配，可修改</div></div><img class="kid" data-k="anyA" src="img/anyA_17.png" style="width:86px"></div>
+    <h2>分配（打勾 = 已付）</h2>
+    <div class="card list sal" id="salList"></div>
+    <div class="left"><div><div style="font-size:12px;color:var(--mute)">分完剩余</div><b id="left">RM0</b></div><img class="kid" data-k="anyB" src="img/anyB_19.png"></div>
+    <input class="note" placeholder="本月备注，例：多了奖金 RM300">
+  </div>
+</section>
+
+<!-- 统计 -->
+<section class="screen" id="stats">
+  <div class="month"><button>‹</button>2026 年 12 月<button>›</button></div>
+  <h2>信用卡 · 分类</h2>
+  <div class="card" style="display:flex;align-items:center;gap:16px">
+    <svg width="116" height="116" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#ffffff14" stroke-width="6"/>
+    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#A98BFF" stroke-width="6" stroke-dasharray="35 65" stroke-dashoffset="25"/>
+    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="90"/>
+    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FFC93C" stroke-width="6" stroke-dasharray="22 78" stroke-dashoffset="62"/>
+    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FF6F9C" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="40"/></svg>
+    <div style="font-size:13px;line-height:2"><div>🟣 打油 35%</div><div>🟠 吃饭 28%</div><div>🟡 买菜 22%</div><div>🩷 购物 15%</div></div>
+  </div>
+  <h2>月底总结</h2>
+  <div class="card" style="display:flex;align-items:center;gap:10px"><div style="position:relative"><img class="kid float" data-k="jewel" src="img/jewel_06.png" style="width:90px"></div><div style="font-size:14px;line-height:1.8">这个月共花 <b>RM1,896</b><br>存进存钱罐 <b style="color:var(--y)">RM450</b><br>比上月少花 <b style="color:var(--o)">RM96</b> 👏</div></div>
+  <button class="cta ghost">导出 Excel</button>
+</section>
+
+<!-- 图鉴 -->
+<section class="screen" id="fam">
+  <h2>我们这三家</h2>
+  <div class="famrow"><b style="color:var(--o)">Any 家<br><small style="font-weight:500;color:var(--mute)">日常 · 工资</small></b><img class="kid" data-k="any" src="img/any_01.png"><img class="kid" data-k="anyA" src="img/anyA_01.png"><img class="kid" data-k="anyB" src="img/anyB_01.png"></div>
+  <div class="famrow"><b style="color:var(--p)">Jewel 家<br><small style="font-weight:500;color:var(--mute)">信用卡</small></b><img class="kid" data-k="jewel" src="img/jewel_01.png"><img class="kid" data-k="jewA" src="img/jewA_01.png"><img class="kid" data-k="jewB" src="img/jewB_01.png"></div>
+  <div class="famrow"><b style="color:var(--y)">Lumi 家<br><small style="font-weight:500;color:var(--mute)">存钱罐</small></b><img class="kid" data-k="lumi" src="img/lumi_01.png"><img class="kid" data-k="lumA" src="img/lumA_01.png"><img class="kid" data-k="lumB" src="img/lumB_01.png"></div>
+  <h2>场景图鉴 <span style="font-size:12px" id="cnt"></span></h2>
+  <div class="fam" id="cards"></div>
+  <h2>签到语录 <span style="font-size:12px" id="qcnt"></span></h2>
+  <div class="card list" id="qlist"></div>
+</section>
+
+<!-- 设置 -->
+<section class="screen" id="set">
+  <h2>设置</h2>
+  <div class="card list">
+    <div class="row" onclick="setSfx(!sfxOn)"><div class="av" style="background:#7ee0c322"><img src="img/jewel_05.png"></div><div class="t">音效<span>点小孩、记账、存钱、翻牌都有声音</span></div><div class="m" id="sfxSw">开 ›</div></div>
+    <div class="row" onclick="setMusic(!musicOn)"><div class="av" style="background:#a98bff22"><img src="img/lumi_05.png"></div><div class="t">背景音乐<span>客户的歌 · 钢琴版 · 右上角 🎵 也能开关</span></div><div class="m">›</div></div>
+    <div class="row" onclick="showSign(true)"><div class="av" style="background:#ff6f9c22"><img src="img/lumB_18.png"></div><div class="t">今日签到<span>每天一句，收集三家的话</span></div><div class="m">›</div></div>
+    <div class="row"><div class="av" style="background:#a98bff22"><img src="img/jewel_17.png"></div><div class="t">信用卡分类<span>打油、买菜、购物、吃饭 · 可新增</span></div><div class="m">›</div></div>
+    <div class="row"><div class="av" style="background:#ff8a3d22"><img src="img/any_17.png"></div><div class="t">每月目标<span>信用卡 RM2,000 · 日常 RM1,500</span></div><div class="m">›</div></div>
+    <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumi_17.png"></div><div class="t">存钱罐固定金额<span>人寿 150 · 车 100 · 家 120 · 追星 80</span></div><div class="m">›</div></div>
+    <div class="row"><div class="av" style="background:#ffffff10"><img src="img/anyB_20.png"></div><div class="t">晚上提醒记账<span>每天 21:00 · 「今天记账了吗～」</span></div><div class="m">›</div></div>
+    <div class="row"><div class="av" style="background:#ffffff10"><img src="img/jewA_06.png"></div><div class="t">Google 表格同步<span>已连接 · 刚刚同步</span></div><div class="m">›</div></div>
+  </div>
+</section>
+
+<nav>
+  <button class="on" onclick="go('home',this)"><img src="img/any_01.png">首页</button>
+  <button onclick="go('jars',this)"><img src="img/lumi_01.png">存钱罐</button>
+  <button class="add" onclick="openAdd()">＋</button>
+  <button onclick="go('stats',this)"><img src="img/jewel_01.png">统计</button>
+  <button onclick="go('set',this)"><img src="img/anyB_01.png">设置</button>
+</nav>
+
+<img class="runner" id="runner" src="img/lumi_04.png">
+<div class="popper" id="popper"><span class="bubble" id="popTxt">记好了！</span><img id="popImg" src="img/any_04.png"></div>
+<div class="cele" id="cele" onclick="this.classList.remove('on')"><div class="box"><img id="celeImg" src="img/lumi_19.png"><b id="celeT">存满了！</b><p>点一下继续</p></div></div>
+<div class="sign" id="sign"><div class="box"><small id="signD">12 月 5 日 · 今日签到</small><img id="signImg" src="img/any_01.png"><q id="signQ"></q><small id="signWho"></small><button class="cta" onclick="takeSign()">收下 ✨</button></div></div>
+<div class="sign" id="ask"><div class="box"><img id="askImg" src="img/lumi_18.png" style="width:130px"><q id="askT" style="font-size:16px"></q><small id="askS"></small><div style="display:flex;gap:8px"><button class="cta ghost" onclick="$('ask').classList.remove('on')">取消</button><button class="cta" id="askOk">确定</button></div></div></div>
+<div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
+</div>
+
+<script>
+const LS=(()=>{try{LS.setItem('_t','1');return localStorage}catch(e){return {}}})();
+const $=id=>document.getElementById(id);
+// 音效：用浏览器自己合成，不用另外下载音效档
+let AC,sfxOn=LS.zoxSfx!=='0',musicOn=LS.zoxMusic==='1';
+function tone(f,t0,d,type='sine',v=.18){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime+t0);
+ g.gain.setValueAtTime(0,AC.currentTime+t0);g.gain.linearRampToValueAtTime(v,AC.currentTime+t0+.01);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);
+ o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05)}
+const SFX={
+ tap:()=>tone(880,0,.06,'triangle',.08),                                   // 按钮
+ key:()=>tone(1200,0,.04,'square',.04),                                    // 数字键
+ boing:()=>{tone(392,0,.12,'sine');tone(784,.06,.18,'sine')},              // 点小孩
+ ding:()=>{tone(1319,0,.25,'triangle');tone(1760,.08,.35,'triangle')},     // 记好了
+ coin:()=>{tone(988,0,.08,'square',.08);tone(1319,.07,.3,'square',.08)},   // 存钱
+ woosh:()=>{for(let i=0;i<6;i++)tone(300+i*90,i*.03,.08,'sine',.05)},      // 换页
+ fanfare:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,i===3?.6:.15,'triangle',.16)), // 存满/付清
+ flip:()=>{tone(600,0,.08,'sine',.1);tone(1200,.1,.3,'triangle',.14)},     // 翻牌
+ sparkle:()=>[1568,1976,2349].forEach((f,i)=>tone(f,i*.07,.25,'sine',.08)) // 签到
+};
+function sfx(n){if(!sfxOn)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();SFX[n]&&SFX[n]()}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.cat,.row,.icon-btn');if(!b||b.closest('.keys'))return;sfx('tap')},true);
+// 背景音乐：客户自己做的歌放在 music/ 文件夹
+const STY={song:'客户的歌 钢琴'};let sty='song';
+const BGM=new Audio('music/'+sty+'.mp3');BGM.loop=true;BGM.volume=.2;
+function nextStyle(){const k=Object.keys(STY);sty=k[(k.indexOf(sty)+1)%k.length];LS.zoxSty=sty;const on=!BGM.paused;BGM.src='music/'+sty+'.mp3';if(on)BGM.play().catch(()=>{});$('stySw').textContent=STY[sty]+' ›'}
+function setMusic(on){musicOn=on;LS.zoxMusic=on?'1':'0';on?BGM.play().catch(()=>{}):BGM.pause();$('musicBtn').textContent=on?'🎵':'🔇'}
+function setSfx(on){sfxOn=on;LS.zoxSfx=on?'1':'0';$('sfxSw').textContent=on?'开 ›':'关 ›';if(on)sfx('ding')}
+document.addEventListener('pointerdown',()=>{if(musicOn&&BGM.paused)BGM.play().catch(()=>{})},{once:true});
+document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():musicOn&&BGM.play().catch(()=>{})});
+const NAME={any:'Any',anyA:'Any 家·短发',anyB:'Any 家·长发',jewel:'Jewel',jewA:'Jewel 家·猫耳',jewB:'Jewel 家·金发',lumi:'Lumi',lumA:'Lumi 家·墨镜',lumB:'Lumi 家·花朵'};
+const IDS=Object.keys(NAME), rnd=a=>a[Math.floor(Math.random()*a.length)];
+const g=rnd(IDS);$('greet').innerHTML=`<img class="kid" data-k="${g}" src="img/${g}_01.png">${NAME[g]}：嗨～今天也要好好记账哦`;
+
+// 2 点小孩：跳一下 + 换表情 + 冒爱心
+document.addEventListener('click',e=>{const k=e.target.closest('.kid');if(!k)return;tapKid(k,e)});
+function tapKid(el,e){const id=el.dataset.k,orig=el.getAttribute('src');el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');
+ if(!/img\/s_/.test(orig)){el.src=`img/${id}_${rnd(['05','04','02','06'])}.png`;clearTimeout(el._t);el._t=setTimeout(()=>el.src=orig,1300)}
+ for(let i=0;i<5;i++){const h=document.createElement('div');h.className='heart';h.textContent=rnd(['💜','🧡','💛','✨','💖']);
+  h.style.left=(e.clientX-10+Math.random()*20)+'px';h.style.top=(e.clientY-10)+'px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.animationDelay=i*60+'ms';document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}
+ navigator.vibrate&&navigator.vibrate(15);sfx('boing')}
+
+// 3 小孩会说话（轮流冒泡）
+const LINES=[['今天菜好新鲜！','打油花有点多哦～','信用卡还可以花 RM716'],['今天记了 2 笔 👍','停车费又来了 😅','日常比上月省了！'],['车保险存满啦！🎉','追星罐还差 RM480','家保险继续加油～']];
+let li=0;function talk(){[0,1,2].forEach(i=>{const b=$('b'+i);b.style.display=i===li%3?'block':'none';b.textContent=LINES[i][Math.floor(li/3)%3];b.style.animation='none';void b.offsetWidth;b.style.animation=''});li++}
+talk();setInterval(talk,3000);
+
+// 13 换页时那一家的小孩跑过去
+const RUN={home:'any',jars:'lumi',stats:'jewel',set:'anyB',fam:null,salary:'anyA'};
+function run(id){const r=$('runner'),k=RUN[id]||rnd(IDS);r.src=`img/${k}_04.png`;r.classList.remove('go');void r.offsetWidth;r.classList.add('go');sfx('woosh')}
+function go(id,btn){closeAdd();if(id!=='salary'){$('lockView').style.display='';$('salView').style.display='none'}
+ document.querySelectorAll('.screen:not(#add)').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+ const nb=btn||[...document.querySelectorAll('nav button')].find(b=>(b.getAttribute('onclick')||'').includes("'"+id+"'"));if(nb)nb.classList.add('on');
+ scrollTo(0,0);run(id);if(id==='fam')renderFam()}
+
+const accEl=$('acc');accEl.addEventListener('scroll',()=>{const i=Math.round(accEl.scrollLeft/(accEl.scrollWidth-accEl.clientWidth||1));document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
+function openAdd(){$('add').classList.add('on');$('mask').classList.add('on')}
+function closeAdd(){$('add').classList.remove('on');$('mask').classList.remove('on')}
+
+// 记一笔
+let amt='0',mode=0,scene='s_fuel',who='jewB';const A=$('amt');
+['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{
+ sfx('key');if(k==='⌫')amt=amt.length>1?amt.slice(0,-1):'0';else if(k==='.'){if(!amt.includes('.'))amt+='.'}else amt=amt==='0'?k:amt+k;A.textContent=amt};$('keys').appendChild(b)});
+function pick(el){document.querySelectorAll('.cat').forEach(c=>c.classList.remove('on'));el.classList.add('on');scene=el.dataset.s;who=el.dataset.w}
+function seg(b,card){mode=card;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('cats').style.display=card?'grid':'none';$('daily').style.display=card?'none':'flex'}
+// 10 记好后小孩从下面跳上来
+function pop(img,txt){$('popImg').src='img/'+img+'.png';$('popTxt').textContent=txt;const p=$('popper');p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),1800)}
+function save(){navigator.vibrate&&navigator.vibrate(30);sfx('ding');const v=amt;closeAdd();amt='0';A.textContent='0';
+ setTimeout(()=>pop(mode?scene:'any_04',mode?'记好了 RM'+v+'！谢谢你～':'日常记好了 RM'+v+'！'),250)}
+
+// 6 彩带 + 庆祝
+function confetti(n=70){const C=['#FFC93C','#FF8A3D','#A98BFF','#FF6F9C','#7EE0C3'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';
+ c.style.left=Math.random()*100+'vw';c.style.background=rnd(C);c.style.setProperty('--dx',(Math.random()*120-60)+'px');c.style.setProperty('--t',(1.6+Math.random()*1.6)+'s');c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+function celebrate(img,t){$('celeImg').src='img/'+img+'.png';$('celeT').textContent=t;$('cele').classList.add('on');confetti();sfx('fanfare')}
+
+// 存钱罐
+const jars=[{n:'人寿保险',who:'lumB',pic:'s_life',c:'#A98BFF',s:900,g:1800,d:'还剩 186 天',f:150},
+ {n:'车保险',who:'lumA',pic:'s_car',c:'#FF8A3D',s:1100,g:1200,d:'还剩 20 天',f:100},
+ {n:'家保险',who:'lumi',pic:'s_home',c:'#FFC93C',s:480,g:1440,d:'还剩 240 天',f:120},
+ {n:'追星',who:'lumi',pic:'lumi_18',c:'#FF6F9C',s:320,g:800,d:'还剩 45 天',f:80}];
+function renderJars(){$('jarList').innerHTML=jars.map((j,i)=>{const p=Math.min(100,j.s/j.g*100),full=j.s>=j.g;
+ return `<div class="card jar ${full?'glow':''}"><div class="pic"><img class="kid ${full?'float':''}" data-k="${j.who}" src="img/${full?j.who+'_19':j.pic}.png"></div><div class="info">
+ <div class="nm"><span>${j.n}</span>${full?'<span class="full">已存满 🎉</span>':`<em>${j.d}</em>`}</div>
+ <div class="sub">RM${j.s.toLocaleString()} / RM${j.g.toLocaleString()}</div><div class="bar"><i style="width:${p}%;background:${j.c}"></i></div>
+ <div class="btns">${full?'':`<button class="pill fix" onclick="dep(${i})">＋ 自动存 RM${j.f}</button><button class="pill">＋ 输入</button>`}<button class="pill new" onclick="renew(${i})">↻ 换新罐</button></div></div></div>`}).join('')}
+function dep(i){const j=jars[i];j.s+=j.f;sfx('coin');renderJars();if(j.s>=j.g)setTimeout(()=>celebrate(j.who+'_19',j.n+' 存满了！'),300);else pop(j.who+'_04',j.n+' 存入 RM'+j.f+'！')}
+function renew(i){ask(jars[i].who+'_18','确定把「'+jars[i].n+'」换新罐吗？','旧罐会移到「已完成」',()=>doRenew(i))}
+function ask(img,t,sub,ok){$('askImg').src='img/'+img+'.png';$('askT').textContent=t;$('askS').textContent=sub;$('ask').classList.add('on');$('askOk').onclick=()=>{$('ask').classList.remove('on');ok()}}
+function doRenew(i){jars[i].s=0;renderJars();pop(jars[i].who+'_18','新罐开好了，一起加油！')}
+renderJars();
+
+// 工资
+const sal=[['保险',350,1],['上课',300,1],['奉献',420,1],['Credit card',1300,0],['Toll',150,1],['Wifi',99,1],['Parking',100,1],['家用',600,1],['未来家',500,1]];
+function renderSal(){$('salList').innerHTML=sal.map((s,i)=>`<div class="row"><div class="chk ${s[2]?'on':''}" onclick="tick(${i})">${s[2]?'✓':''}</div><div class="t">${s[0]}</div><div class="m">RM${s[1]}</div></div>`).join('');
+ $('left').textContent='RM'+(4200-sal.reduce((a,s)=>a+s[1],0)).toLocaleString()}
+function tick(i){sal[i][2]^=1;renderSal();if(sal.every(s=>s[2]))celebrate('anyB_04','这个月全部付清啦！')}
+function unlock(){$('lockView').style.display='none';$('salView').style.display='block';renderSal()}
+
+// 15 图鉴翻牌解锁
+const SC=[['s_fuel','打油',1],['s_veg','买菜',1],['s_shop','购物',1],['s_eat','吃饭',1],['s_car','车保险',1],['s_life','人寿保险',0],['s_home','家保险',0]];
+function renderFam(){$('cnt').textContent=SC.filter(s=>s[2]).length+' / '+SC.length;
+ $('cards').innerHTML=SC.map((s,i)=>`<div class="f ${s[2]?'open':''}" onclick="flip(${i},this)"><div class="in"><div class="fr">？<span>点我解锁</span></div><div class="bk"><img src="img/${s[0]}.png">${s[1]}</div></div></div>`).join('');renderQ()}
+function flip(i,el){if(SC[i][2])return;SC[i][2]=1;el.classList.add('open');sfx('flip');setTimeout(()=>{confetti(40);pop(SC[i][0],'解锁新场景：'+SC[i][1]+'！');$('cnt').textContent=SC.filter(s=>s[2]).length+' / '+SC.length},500)}
+
+// 16 每日签到
+const QUOTES=[['any','今天也是会存钱的一天！'],['anyA','先付自己，再付别人 💪'],['anyB','记账不是限制，是自由'],['jewel','刷卡前，先问问自己真的需要吗？'],['jewA','买菜货比三家，省下的都是奶茶钱'],['jewB','油价会涨，但我们会更聪明'],['lumi','每存一块钱，离梦想近一步 ⭐'],['lumA','保险存满，开车更安心 🚗'],['lumB','照顾好自己，就是最好的投资']];
+let got=JSON.parse(LS.zoxQ||'[]'),today;
+function showSign(force){const key=new Date().toDateString();if(!force&&LS.zoxDay===key)return;today=rnd(QUOTES);
+ $('signImg').src=`img/${today[0]}_01.png`;$('signQ').textContent='「'+today[1]+'」';$('signWho').textContent='—— '+NAME[today[0]];$('sign').classList.add('on');sfx('sparkle')}
+function takeSign(){LS.zoxDay=new Date().toDateString();if(!got.includes(today[1])){got.push(today[1]);LS.zoxQ=JSON.stringify(got)}
+ $('sign').classList.remove('on');pop(today[0]+'_05','语录收进图鉴啦 '+got.length+'/'+QUOTES.length)}
+function renderQ(){$('qcnt').textContent=got.length+' / '+QUOTES.length;$('qlist').innerHTML=QUOTES.map(q=>got.includes(q[1])?
+ `<div class="row"><div class="av" style="background:#ffffff10"><img src="img/${q[0]}_01.png"></div><div class="t">「${q[1]}」<span>${NAME[q[0]]}</span></div></div>`:
+ `<div class="row" style="opacity:.4"><div class="av" style="background:#ffffff10">🔒</div><div class="t">？？？<span>签到收集</span></div></div>`).join('')}
+
+$('musicBtn').textContent=musicOn?'🎵':'🔇';$('sfxSw').textContent=sfxOn?'开 ›':'关 ›';
+setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
+</script>
+</body>
+</html>
