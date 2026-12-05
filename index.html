@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1E1A2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZØX小本">
 <title>ZØX小本</title>
 <style>
 :root{--y:#FFC93C;--o:#FF8A3D;--p:#A98BFF;--pk:#FF6F9C;--bg:#1E1A2E;--card:#2A2440;--card2:#332C4D;--line:#3B3456;--ink:#F4F1FF;--mute:#A39BBF}
@@ -642,7 +647,7 @@ function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft
  $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
-renderAll();syncNow(true);setInterval(checkRemind,60000);
+renderAll();syncNow(true);setInterval(checkRemind,60000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
