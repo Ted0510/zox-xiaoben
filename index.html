@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1E1A2E">
-<title>ZØX小本 · 界面稿</title>
+<title>ZØX小本</title>
 <style>
 :root{--y:#FFC93C;--o:#FF8A3D;--p:#A98BFF;--pk:#FF6F9C;--bg:#1E1A2E;--card:#2A2440;--card2:#332C4D;--line:#3B3456;--ink:#F4F1FF;--mute:#A39BBF}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -141,16 +141,15 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
     <div class="stats3"><div><span>每天还能花</span><strong id="bDay"></strong></div><div><span>今天已花</span><strong id="bTodaySpent"></strong></div><div><span>还剩</span><strong id="bDays"></strong></div></div>
     <div class="warnline" id="bMsg"></div>
     <div class="yearline"><span>今年日常累计 <b id="bYear"></b></span><span>平均每月 <b id="bAvg"></b></span></div>
-    <div class="sim"><button onclick="simSpend(50)">试试：再花 RM50</button><button onclick="simSpend(-50)">撤回</button></div>
   </div>
-  <h2>12 月 · 本月已花</h2>
+  <h2 id="accT">本月已花</h2>
   <div class="acc" id="acc">
     <div class="card"><img class="kid float" data-k="jewel" src="img/jewel_06.png"><span class="tag" style="background:#a98bff22;color:var(--p)">💳 信用卡</span>
-      <div class="amt"><small>RM</small>1,284</div><div class="sub">比上月少 RM96</div>
-      <div class="bar"><i style="width:64%;background:var(--p)"></i></div><div class="sub">目标 RM2,000 · 还可以花 RM716</div></div>
+      <div class="amt"><small>RM</small><span id="cAmt">0</span></div><div class="sub" id="cSub"></div>
+      <div class="bar"><i id="cBar" style="width:0;background:var(--p)"></i></div><div class="sub" id="cGoal"></div></div>
     <div class="card"><img class="kid float d1" data-k="any" src="img/any_04.png"><span class="tag" style="background:#ff8a3d22;color:var(--o)">🧾 日常</span>
-      <div class="amt"><small>RM</small>1,268</div><div class="sub">今天 RM38</div>
-      <div class="bar"><i style="width:85%;background:var(--o)"></i></div><div class="sub">目标 RM1,500 · 还可以花 RM232</div></div>
+      <div class="amt"><small>RM</small><span id="dAmt">0</span></div><div class="sub" id="dSub"></div>
+      <div class="bar"><i id="dBar" style="width:0;background:var(--o)"></i></div><div class="sub" id="dGoal"></div></div>
   </div>
   <div class="dots"><i class="on"></i><i></i></div>
   <h2>今日做客 <span style="font-size:12px;color:var(--p);cursor:pointer" onclick="go('fam')">图鉴 ›</span></h2>
@@ -161,14 +160,9 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
       <div><span class="bubble" id="b2"></span><img class="kid float d2" data-k="lumi" src="img/lumi_04.png">存钱</div>
     </div>
   </div>
-  <h2>最近记录</h2>
-  <div class="card list">
-    <div class="row"><div class="av" style="background:#a98bff22"><img src="img/s_veg.png"></div><div class="t">买菜<span>信用卡 · 今天 18:20</span></div><div class="m">-RM46.80</div></div>
-    <div class="row"><div class="av" style="background:#ff8a3d22"><img src="img/any_04.png"></div><div class="t">停车 + 咖啡<span>日常 · 今天 09:12</span></div><div class="m">-RM12.00</div></div>
-    <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumA_04.png"></div><div class="t">存入 车保险<span>存钱罐 · 昨天</span></div><div class="m" style="color:var(--y)">+RM100</div></div>
-    <div class="row"><div class="av" style="background:#a98bff22"><img src="img/s_fuel.png"></div><div class="t">打油<span>信用卡 · 昨天</span></div><div class="m">-RM80.00</div></div>
-  </div>
-  <div class="tip">界面稿 · 点一下小孩试试看 👆</div>
+  <h2>最近记录 <span style="font-size:12px;color:var(--p);cursor:pointer" onclick="go('stats')">全部 ›</span></h2>
+  <div class="card list" id="recent"></div>
+  <div class="tip" id="syncTip" onclick="syncNow()"></div>
 </section>
 
 <!-- 记一笔 -->
@@ -177,14 +171,14 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
   <div class="grab"></div>
   <h2>记一笔</h2>
   <div class="seg"><button class="on" onclick="seg(this,0)">🧾 日常</button><button onclick="seg(this,1)">💳 信用卡</button></div>
-  <span class="datechip">📅 今天 12/5 ›</span>
+  <label class="datechip" style="position:relative">📅 <span id="dateTxt">今天</span> ›<input type="date" id="dateIn" style="position:absolute;inset:0;opacity:0"></label>
   <div id="cats" class="cats" style="display:none">
     <div class="cat on" data-s="s_fuel" data-w="jewB" onclick="pick(this)"><img src="img/s_fuel.png">打油</div>
     <div class="cat" data-s="s_veg" data-w="jewA" onclick="pick(this)"><img src="img/s_veg.png">买菜</div>
     <div class="cat" data-s="s_shop" data-w="jewel" onclick="pick(this)"><img src="img/s_shop.png">购物</div>
     <div class="cat" data-s="s_eat" data-w="jewel" onclick="pick(this)"><img src="img/s_eat.png">吃饭</div>
   </div>
-  <div class="daily" id="daily"><img src="img/any_17.png"><input class="note" style="margin:0" placeholder="写点什么，例：停车 + 咖啡"></div>
+  <div class="daily" id="daily"><img src="img/any_17.png"><input class="note" id="noteIn" style="margin:0" placeholder="写点什么，例：停车 + 咖啡"></div>
   <div class="big"><small>RM </small><span id="amt">0</span></div>
   <div class="keys" id="keys"></div>
   <button class="cta" onclick="save()">记好了 ✓</button>
@@ -192,40 +186,30 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 
 <!-- 存钱罐 -->
 <section class="screen" id="jars">
-  <h2>存钱罐 <span style="color:var(--y);cursor:pointer">＋ 开新罐</span></h2>
+  <h2>存钱罐 <span style="color:var(--y);cursor:pointer" onclick="newJar()">＋ 开新罐</span></h2>
   <div id="jarList"></div>
   <h2>已完成</h2>
-  <div class="card list"><div class="row"><div class="av" style="background:#ffffff10;opacity:.6"><img src="img/lumA_19.png"></div><div class="t">车保险 2025<span>RM1,200 · 2025/11 完成</span></div><div class="m" style="color:var(--mute)">✓</div></div></div>
+  <div class="card list" id="doneList"></div>
 </section>
 
 <!-- 工资 -->
 <section class="screen" id="salary">
   <div id="lockView" class="lock"><img class="kid float" data-k="anyA" src="img/anyA_17.png"><h2 style="justify-content:center">工资分配</h2><button class="cta" style="max-width:220px" onclick="unlock()">点我打开 🔒</button></div>
   <div id="salView" style="display:none">
-    <h2>12 月工资</h2>
-    <div class="card" style="display:flex;align-items:center"><div style="flex:1"><div class="sub">到手</div><div class="amt"><small>RM</small>4,200</div><div class="sub">自动带入上个月的分配，可修改</div></div><img class="kid" data-k="anyA" src="img/anyA_17.png" style="width:86px"></div>
+    <h2 id="salT">本月工资</h2>
+    <div class="card" style="display:flex;align-items:center"><div style="flex:1"><div class="sub">到手</div><div class="amt" onclick="editPay()" style="cursor:pointer"><small>RM</small><span id="payAmt">0</span> ✏️</div><div class="sub">自动带入上个月的分配，点金额可修改</div></div><img class="kid" data-k="anyA" src="img/anyA_17.png" style="width:86px"></div>
     <h2>分配（打勾 = 已付）</h2>
     <div class="card list sal" id="salList"></div>
     <div class="left"><div><div style="font-size:12px;color:var(--mute)">分完剩余</div><b id="left">RM0</b></div><img class="kid" data-k="anyB" src="img/anyB_19.png"></div>
-    <input class="note" placeholder="本月备注，例：多了奖金 RM300">
+    <input class="note" id="salNote" placeholder="本月备注，例：多了奖金 RM300" onchange="saveSal()">
   </div>
 </section>
 
 <!-- 统计 -->
 <section class="screen" id="stats">
-  <div class="month"><button>‹</button>2026 年 12 月<button>›</button></div>
-  <h2>信用卡 · 分类</h2>
-  <div class="card" style="display:flex;align-items:center;gap:16px">
-    <svg width="116" height="116" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#ffffff14" stroke-width="6"/>
-    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#A98BFF" stroke-width="6" stroke-dasharray="35 65" stroke-dashoffset="25"/>
-    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="90"/>
-    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FFC93C" stroke-width="6" stroke-dasharray="22 78" stroke-dashoffset="62"/>
-    <circle r="15.9" cx="21" cy="21" fill="none" stroke="#FF6F9C" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="40"/></svg>
-    <div style="font-size:13px;line-height:2"><div>🟣 打油 35%</div><div>🟠 吃饭 28%</div><div>🟡 买菜 22%</div><div>🩷 购物 15%</div></div>
-  </div>
-  <h2>月底总结</h2>
-  <div class="card" style="display:flex;align-items:center;gap:10px"><div style="position:relative"><img class="kid float" data-k="jewel" src="img/jewel_06.png" style="width:90px"></div><div style="font-size:14px;line-height:1.8">这个月共花 <b>RM1,896</b><br>存进存钱罐 <b style="color:var(--y)">RM450</b><br>比上月少花 <b style="color:var(--o)">RM96</b> 👏</div></div>
-  <button class="cta ghost">导出 Excel</button>
+  <div class="month"><button onclick="statM(-1)">‹</button><span id="statT"></span><button onclick="statM(1)">›</button></div>
+  <div id="statBody"></div>
+  <button class="cta ghost" onclick="exportCSV()">导出 Excel</button>
 </section>
 
 <!-- 图鉴 -->
@@ -248,10 +232,10 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
     <div class="row" onclick="setMusic(!musicOn)"><div class="av" style="background:#a98bff22"><img src="img/lumi_05.png"></div><div class="t">背景音乐<span>客户的歌 · 钢琴版 · 右上角 🎵 也能开关</span></div><div class="m">›</div></div>
     <div class="row" onclick="showSign(true)"><div class="av" style="background:#ff6f9c22"><img src="img/lumB_18.png"></div><div class="t">今日签到<span>每天一句，收集三家的话</span></div><div class="m">›</div></div>
     <div class="row"><div class="av" style="background:#a98bff22"><img src="img/jewel_17.png"></div><div class="t">信用卡分类<span>打油、买菜、购物、吃饭 · 可新增</span></div><div class="m">›</div></div>
-    <div class="row"><div class="av" style="background:#ff8a3d22"><img src="img/any_17.png"></div><div class="t">每月目标<span>信用卡 RM2,000 · 日常 RM1,500</span></div><div class="m">›</div></div>
+    <div class="row" onclick="editGoal()"><div class="av" style="background:#ff8a3d22"><img src="img/any_17.png"></div><div class="t">每月目标<span id="goalTxt"></span></div><div class="m">✏️</div></div>
     <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumi_17.png"></div><div class="t">存钱罐固定金额<span>人寿 150 · 车 100 · 家 120 · 追星 80</span></div><div class="m">›</div></div>
     <div class="row"><div class="av" style="background:#ffffff10"><img src="img/anyB_20.png"></div><div class="t">晚上提醒记账<span>每天 21:00 · 「今天记账了吗～」</span></div><div class="m">›</div></div>
-    <div class="row"><div class="av" style="background:#ffffff10"><img src="img/jewA_06.png"></div><div class="t">Google 表格同步<span>已连接 · 刚刚同步</span></div><div class="m">›</div></div>
+    <div class="row" onclick="askPin()"><div class="av" style="background:#ffffff10"><img src="img/jewA_06.png"></div><div class="t">Google 表格同步<span id="syncTxt"></span></div><div class="m">🔑</div></div>
   </div>
 </section>
 
@@ -338,36 +322,151 @@ function pick(el){document.querySelectorAll('.cat').forEach(c=>c.classList.remov
 function seg(b,card){mode=card;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('cats').style.display=card?'grid':'none';$('daily').style.display=card?'none':'flex'}
 // 10 记好后小孩从下面跳上来
 function pop(img,txt){$('popImg').src='img/'+img+'.png';$('popTxt').textContent=txt;const p=$('popper');p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),1800)}
-function save(){navigator.vibrate&&navigator.vibrate(30);sfx('ding');const v=amt;closeAdd();if(!mode&&+v>0){B.spent+=+v;B.today+=+v;B.year+=+v;renderBudget()}amt='0';A.textContent='0';
- setTimeout(()=>pop(mode?scene:'any_04',mode?'记好了 RM'+v+'！谢谢你～':'日常记好了 RM'+v+'！'),250)}
-
 // 6 彩带 + 庆祝
 function confetti(n=70){const C=['#FFC93C','#FF8A3D','#A98BFF','#FF6F9C','#7EE0C3'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';
  c.style.left=Math.random()*100+'vw';c.style.background=rnd(C);c.style.setProperty('--dx',(Math.random()*120-60)+'px');c.style.setProperty('--t',(1.6+Math.random()*1.6)+'s');c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
 function celebrate(img,t){$('celeImg').src='img/'+img+'.png';$('celeT').textContent=t;$('cele').classList.add('on');confetti();sfx('fanfare')}
 
+// ===== 资料与 Google 表格同步 =====
+const API='https://script.google.com/macros/s/AKfycbwfe9PWdX-5w8O6ToDjHRpZ0OR1SCuPV2FowetadWkVMkLoW0FuQ5dcP_0Rg7IVVYLATw/exec';
+GK_C='信用卡每月目标 (RM)',GK_D='日常每月目标 (RM)';
+let D=JSON.parse(LS.zoxData||'null')||{records:[],jars:[],jarMoves:[],salary:[],settings:{}};
+let OUT=JSON.parse(LS.zoxOut||'[]'),syncState='',lastSync=LS.zoxLast||'';
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const rm=v=>(+v||0).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const rm0=v=>Math.round(+v||0).toLocaleString('en');
+function persist(){LS.zoxData=JSON.stringify(D);LS.zoxOut=JSON.stringify(OUT)}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({pin:LS.zoxPin},body))});return r.json()}
+function queue(body){OUT.push(body);persist();flush()}
+let flushing=false;
+async function flush(){if(flushing||!LS.zoxPin)return;flushing=true;
+ try{while(OUT.length){const r=await api(OUT[0]);if(!r.ok){syncState=r.error==='密码错误'?'pin':'err:'+r.error;break}OUT.shift();persist()}
+  if(!OUT.length){syncState='ok';lastSync=new Date().toLocaleString('zh',{hour12:false});LS.zoxLast=lastSync}}
+ catch(e){syncState='offline'}flushing=false;renderSync()}
+async function syncNow(silent){if(!LS.zoxPin){if(!silent)askPin();renderSync();return}
+ await flush();if(OUT.length)return;
+ try{const r=await api({action:'load'});if(!r.ok){syncState=r.error==='密码错误'?'pin':'err:'+r.error;renderSync();return}
+  D={records:r.records,jars:r.jars,jarMoves:r.jarMoves,salary:r.salary,settings:r.settings};persist();syncState='ok';
+  lastSync=new Date().toLocaleString('zh',{hour12:false});LS.zoxLast=lastSync;renderAll()}
+ catch(e){syncState='offline';renderSync()}}
+function askPin(){const p=prompt('输入你在 Apps Script 设的 6 位数密码',LS.zoxPin||'');if(p===null)return;LS.zoxPin=p.trim();syncState='';renderSync();syncNow()}
+function renderSync(){const t=!LS.zoxPin?'还没连接 · 点这里输入密码':syncState==='pin'?'密码错误 · 点这里重新输入':syncState==='offline'?`没网络 · ${OUT.length} 笔等着上传，有网会自动补上`:
+ syncState.startsWith('err')?'同步出错：'+syncState.slice(4):OUT.length?`上传中… 还有 ${OUT.length} 笔`:lastSync?'已同步 · '+lastSync:'连接中…';
+ $('syncTxt').textContent=t;$('syncTip').textContent='☁️ '+t}
+
+// 计算
+const live=()=>D.records.filter(r=>!(r.void===true||r.void==='TRUE'));
+const goal=k=>+D.settings[k]||0;
+function sumIf(f){return live().filter(f).reduce((a,r)=>a+(+r.amount||0),0)}
+const isD=r=>r.account==='日常',isC=r=>r.account==='信用卡';
+function renderAccounts(){const now=new Date(),ym=ymd(now).slice(0,7),td=ymd(now);
+ const lm=ymd(new Date(now.getFullYear(),now.getMonth()-1,1)).slice(0,7);
+ const cM=sumIf(r=>isC(r)&&r.date.startsWith(ym)),cL=sumIf(r=>isC(r)&&r.date.startsWith(lm)),cG=goal(GK_C);
+ const dM=sumIf(r=>isD(r)&&r.date.startsWith(ym)),dT=sumIf(r=>isD(r)&&r.date===td),dG=goal(GK_D);
+ $('accT').textContent=(now.getMonth()+1)+' 月 · 本月已花';
+ $('cAmt').textContent=rm0(cM);$('cSub').textContent=cL?(cM<=cL?'比上月少 RM'+rm0(cL-cM):'比上月多 RM'+rm0(cM-cL)):'信用卡本月';
+ $('cBar').style.width=(cG?Math.min(100,cM/cG*100):0)+'%';$('cGoal').textContent=cG?`目标 RM${rm0(cG)} · 还可以花 RM${rm0(cG-cM)}`:'还没设目标 · 在设置填';
+ $('dAmt').textContent=rm0(dM);$('dSub').textContent='今天 RM'+rm(dT);
+ $('dBar').style.width=(dG?Math.min(100,dM/dG*100):0)+'%';$('dGoal').textContent=dG?`目标 RM${rm0(dG)} · 还可以花 RM${rm0(dG-dM)}`:'还没设目标 · 在设置填';
+ B.budget=dG;B.spent=dM;B.today=dT;B.year=sumIf(r=>isD(r)&&r.date.startsWith(ym.slice(0,4)));B.month=now.getMonth()+1;
+ $('goalTxt').textContent=`信用卡 ${cG?'RM'+rm0(cG):'未设'} · 日常 ${dG?'RM'+rm0(dG):'未设'}`}
+const CATPIC={打油:'s_fuel',买菜:'s_veg',购物:'s_shop',吃饭:'s_eat'};
+function when(d){const t=ymd(new Date()),y=ymd(new Date(Date.now()-864e5));return d===t?'今天':d===y?'昨天':d.slice(5).replace('-','/')}
+function renderRecent(){const rows=live().map(r=>({d:r.date,k:'r',r})).concat(D.jarMoves.map(m=>({d:m.date,k:'j',m})))
+  .sort((a,b)=>a.d<b.d?1:-1).slice(0,8);
+ $('recent').innerHTML=rows.length?rows.map(x=>{if(x.k==='j'){const m=x.m,j=D.jars.find(j=>j.id===m.jarId)||{};const out=+m.amount<0;
+   return `<div class="row"><div class="av" style="background:#ffc93c22"><img src="img/${jarLook(j).who}_04.png"></div><div class="t">${out?'取出':'存入'} ${m.jarName}<span>存钱罐 · ${when(m.date)}${m.reason?' · '+m.reason:''}</span></div><div class="m" style="color:var(--y)">${out?'-':'+'}RM${rm(Math.abs(m.amount))}</div></div>`}
+  const r=x.r,c=isC(r);return `<div class="row" onclick="voidRec('${r.id}')"><div class="av" style="background:${c?'#a98bff22':'#ff8a3d22'}"><img src="img/${c?(CATPIC[r.category]||'jewel_04'):'any_04'}.png"></div><div class="t">${c?r.category:(r.note||'日常')}<span>${r.account} · ${when(r.date)}${c&&r.note?' · '+r.note:''}</span></div><div class="m">-RM${rm(r.amount)}</div></div>`}).join('')
+  :'<div class="row"><div class="t" style="color:var(--mute)">还没有记录 · 按下面 ＋ 记第一笔</div></div>'}
+function voidRec(id){const r=D.records.find(r=>r.id===id);if(!r)return;ask('any_15',`删掉这笔 RM${rm(r.amount)}？`,'表格里会勾「已作废」，不会真的删',()=>{r.void=true;persist();queue({action:'void',id});renderAll()})}
+
+// 记一笔
+let recDate=ymd(new Date());
+$('dateIn').value=recDate;$('dateIn').max=recDate;
+$('dateIn').onchange=e=>{recDate=e.target.value||ymd(new Date());$('dateTxt').textContent=recDate===ymd(new Date())?'今天':recDate.replace(/-/g,'/')};
+function save(){const v=+amt;if(!(v>0)){sfx('boing');return}
+ navigator.vibrate&&navigator.vibrate(30);sfx('ding');
+ const cat=mode?document.querySelector('.cat.on').textContent.trim():'',note=mode?'':$('noteIn').value.trim();
+ const r={date:recDate,account:mode?'信用卡':'日常',category:cat,amount:v,note,id:uid(),void:false};
+ D.records.push(r);persist();queue({action:'add',rows:[r]});
+ closeAdd();amt='0';A.textContent='0';$('noteIn').value='';renderAll();
+ if(!mode&&B.budget&&B.spent>B.budget)navigator.vibrate&&navigator.vibrate([60,40,60]);
+ setTimeout(()=>pop(mode?scene:'any_04',mode?'记好了 RM'+v+'！谢谢你～':'日常记好了 RM'+v+'！'),250)}
+
 // 存钱罐
-const jars=[{n:'人寿保险',who:'lumB',pic:'s_life',c:'#A98BFF',s:900,g:1800,d:'还剩 186 天',f:150},
- {n:'车保险',who:'lumA',pic:'s_car',c:'#FF8A3D',s:1100,g:1200,d:'还剩 20 天',f:100},
- {n:'家保险',who:'lumi',pic:'s_home',c:'#FFC93C',s:480,g:1440,d:'还剩 240 天',f:120},
- {n:'追星',who:'lumi',pic:'lumi_18',c:'#FF6F9C',s:320,g:800,d:'还剩 45 天',f:80}];
-function renderJars(){$('jarList').innerHTML=jars.map((j,i)=>{const p=Math.min(100,j.s/j.g*100),full=j.s>=j.g;
- return `<div class="card jar ${full?'glow':''}"><div class="pic"><img class="kid ${full?'float':''}" data-k="${j.who}" src="img/${full?j.who+'_19':j.pic}.png"></div><div class="info">
- <div class="nm"><span>${j.n}</span>${full?'<span class="full">已存满 🎉</span>':`<em>${j.d}</em>`}</div>
- <div class="sub">RM${j.s.toLocaleString()} / RM${j.g.toLocaleString()}</div><div class="bar"><i style="width:${p}%;background:${j.c}"></i></div>
- <div class="btns">${full?'':`<button class="pill fix" onclick="dep(${i})">＋ 自动存 RM${j.f}</button><button class="pill">＋ 输入</button>`}<button class="pill new" onclick="renew(${i})">↻ 换新罐</button></div></div></div>`}).join('')}
-function dep(i){const j=jars[i];j.s+=j.f;sfx('coin');renderJars();if(j.s>=j.g)setTimeout(()=>celebrate(j.who+'_19',j.n+' 存满了！'),300);else pop(j.who+'_04',j.n+' 存入 RM'+j.f+'！')}
-function renew(i){ask(jars[i].who+'_18','确定把「'+jars[i].n+'」换新罐吗？','旧罐会移到「已完成」',()=>doRenew(i))}
+const JLOOK={'jar-life':{who:'lumB',pic:'s_life',c:'#A98BFF'},'jar-car':{who:'lumA',pic:'s_car',c:'#FF8A3D'},'jar-home':{who:'lumi',pic:'s_home',c:'#FFC93C'},'jar-idol':{who:'lumi',pic:'lumi_18',c:'#FF6F9C'}};
+const BYNAME={人寿保险:'jar-life',车保险:'jar-car',家保险:'jar-home',追星:'jar-idol'};
+function jarLook(j){return JLOOK[j.look]||JLOOK[BYNAME[j.name]]||{who:'lumi',pic:'lumi_18',c:'#7EE0C3'}}
+function jarSaved(j){return D.jarMoves.filter(m=>m.jarId===j.id).reduce((a,m)=>a+(+m.amount||0),0)}
+function renderJars(){const act=D.jars.filter(j=>j.status!=='已完成'),done=D.jars.filter(j=>j.status==='已完成');
+ $('jarList').innerHTML=act.length?act.map(j=>{const L=jarLook(j),s=jarSaved(j),g=+j.goal||0,p=g?Math.min(100,s/g*100):0,full=g&&s>=g;
+ const dl=j.due?Math.ceil((new Date(j.due+'T00:00:00')-new Date(ymd(new Date())+'T00:00:00'))/864e5):null;
+ return `<div class="card jar ${full?'glow':''}"><div class="pic"><img class="kid ${full?'float':''}" data-k="${L.who}" src="img/${full?L.who+'_19':L.pic}.png"></div><div class="info">
+ <div class="nm"><span>${j.name}</span>${full?'<span class="full">已存满 🎉</span>':`<em onclick="editJar('${j.id}')">${dl===null?'设目标 ✏️':dl>=0?'还剩 '+dl+' 天':'已过期 '+(-dl)+' 天'}</em>`}</div>
+ <div class="sub" onclick="editJar('${j.id}')">RM${rm0(s)} / ${g?'RM'+rm0(g):'未设目标 ✏️'}</div><div class="bar"><i style="width:${p}%;background:${L.c}"></i></div>
+ <div class="btns">${full?'':`<button class="pill fix" onclick="dep('${j.id}',${+j.fixed||0})">＋ 自动存 RM${rm0(j.fixed)}</button><button class="pill" onclick="depAsk('${j.id}')">＋ 输入</button>`}<button class="pill" onclick="withdraw('${j.id}')">取出</button><button class="pill new" onclick="renew('${j.id}')">↻ 换新罐</button></div></div></div>`}).join('')
+ :'<div class="card sub">还没有存钱罐 · 按上面「＋ 开新罐」</div>';
+ $('doneList').innerHTML=done.length?done.map(j=>`<div class="row"><div class="av" style="background:#ffffff10;opacity:.6"><img src="img/${jarLook(j).who}_19.png"></div><div class="t">${j.name}<span>RM${rm0(jarSaved(j))} · ${j.opened||''} 开罐</span></div><div class="m" style="color:var(--mute)">✓</div></div>`).join('')
+ :'<div class="row"><div class="t" style="color:var(--mute)">还没有完成的罐</div></div>'}
+const J=id=>D.jars.find(j=>j.id===id);
+function move(id,v,action,reason){const j=J(id),m={date:ymd(new Date()),jarId:id,jarName:j.name,amount:v,action,reason:reason||'',id:uid()};
+ D.jarMoves.push(m);persist();queue({action:'jarMove',rows:[m]});renderAll()}
+function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');
+ if(g&&before<g&&jarSaved(j)>=g)setTimeout(()=>celebrate(jarLook(j).who+'_19',j.name+' 存满了！'),300);else pop(jarLook(j).who+'_04',j.name+' 存入 RM'+rm0(v)+'！')}
+function depAsk(id){const v=+prompt('存入多少？(RM)');if(v>0)dep(id,v)}
+function withdraw(id){const v=+prompt('取出多少？(RM)');if(!(v>0))return;const why=prompt('取出原因（例：付车保险）')||'';move(id,-v,'取出',why);pop(jarLook(J(id)).who+'_18','取出 RM'+rm0(v))}
+function editJar(id){const j=J(id),g=prompt(j.name+' 的目标金额 (RM)',j.goal||'');if(g===null)return;const d=prompt('截止日期（例：2027-06-30，可留空）',j.due||'');
+ const f=prompt('每次固定存多少 (RM)',j.fixed||'');j.goal=+g||'';j.due=(d||'').trim();if(f!==null)j.fixed=+f||'';persist();queue({action:'jarSave',jar:j});renderAll()}
+function newJar(){const n=(prompt('新罐子的名字')||'').trim();if(!n)return;const j={id:'jar-'+uid(),name:n,goal:'',due:'',fixed:'',who:'Lumi',status:'进行中',opened:ymd(new Date()),look:BYNAME[n]};
+ D.jars.push(j);persist();queue({action:'jarSave',jar:j});editJar(j.id);pop('lumi_04','新罐「'+n+'」开好了！')}
+function renew(id){const j=J(id);ask(jarLook(j).who+'_18','确定把「'+j.name+'」换新罐吗？','旧罐会移到「已完成」',()=>doRenew(id))}
 function ask(img,t,sub,ok){$('askImg').src='img/'+img+'.png';$('askT').textContent=t;$('askS').textContent=sub;$('ask').classList.add('on');$('askOk').onclick=()=>{$('ask').classList.remove('on');ok()}}
-function doRenew(i){jars[i].s=0;renderJars();pop(jars[i].who+'_18','新罐开好了，一起加油！')}
-renderJars();
+function doRenew(id){const o=J(id),nj=Object.assign({},o,{id:'jar-'+uid(),status:'进行中',opened:ymd(new Date()),due:'',look:o.look||BYNAME[o.name]});
+ o.status='已完成';D.jars.push(nj);persist();queue({action:'jarRenew',jarId:id,newJar:nj});renderAll();pop(jarLook(nj).who+'_18','新罐开好了，一起加油！');setTimeout(()=>editJar(nj.id),900)}
 
 // 工资
-const sal=[['保险',350,1],['上课',300,1],['奉献',420,1],['Credit card',1300,0],['Toll',150,1],['Wifi',99,1],['Parking',100,1],['家用',600,1],['未来家',500,1]];
-function renderSal(){$('salList').innerHTML=sal.map((s,i)=>`<div class="row"><div class="chk ${s[2]?'on':''}" onclick="tick(${i})">${s[2]?'✓':''}</div><div class="t">${s[0]}</div><div class="m">RM${s[1]}</div></div>`).join('');
- $('left').textContent='RM'+(4200-sal.reduce((a,s)=>a+s[1],0)).toLocaleString()}
-function tick(i){sal[i][2]^=1;renderSal();if(sal.every(s=>s[2]))celebrate('anyB_04','这个月全部付清啦！')}
-function unlock(){$('lockView').style.display='none';$('salView').style.display='block';renderSal()}
+const curM=()=>ymd(new Date()).slice(0,7);let sal=[],pay=0,salNoteV='';
+function loadSal(){const m=curM(),rows=D.salary.filter(r=>String(r.month).slice(0,7)===m);
+ let src=rows,carry=false;if(!rows.length){const ms=[...new Set(D.salary.map(r=>String(r.month).slice(0,7)))].sort();const last=ms.pop();if(last){src=D.salary.filter(r=>String(r.month).slice(0,7)===last);carry=true}}
+ const items=String(D.settings['工资分配项目']||'保险,上课,奉献,Credit card,Toll,Wifi,Parking,家用,未来家').split(',').map(x=>x.trim()).filter(Boolean);
+ const get=n=>src.find(r=>r.item===n);pay=+((get('到手')||{}).amount)||0;salNoteV=rows.length?((get('到手')||{}).note||''):'';
+ sal=items.map(n=>{const r=get(n);return [n,+(r&&r.amount)||0,!carry&&r&&(r.paid===true||r.paid==='TRUE')?1:0]})}
+function renderSal(){$('salT').textContent=(new Date().getMonth()+1)+' 月工资';$('payAmt').textContent=rm0(pay);$('salNote').value=salNoteV;
+ $('salList').innerHTML=sal.map((s,i)=>`<div class="row"><div class="chk ${s[2]?'on':''}" onclick="tick(${i})">${s[2]?'✓':''}</div><div class="t">${s[0]}</div><div class="m" onclick="editSal(${i})">RM${rm0(s[1])} ✏️</div></div>`).join('');
+ $('left').textContent='RM'+rm0(pay-sal.reduce((a,s)=>a+s[1],0))}
+function saveSal(){salNoteV=$('salNote').value;const m=curM(),rows=[{item:'到手',amount:pay,paid:false,note:salNoteV,id:m+'-pay'}].concat(sal.map(s=>({item:s[0],amount:s[1],paid:!!s[2],note:'',id:m+'-'+s[0]})));
+ D.salary=D.salary.filter(r=>String(r.month).slice(0,7)!==m).concat(rows.map(r=>Object.assign({month:m},r)));persist();queue({action:'salary',month:m,rows});renderSal()}
+function tick(i){sal[i][2]^=1;saveSal();if(sal.every(s=>s[2]))celebrate('anyB_04','这个月全部付清啦！')}
+function editSal(i){const v=prompt(sal[i][0]+' 这个月多少 (RM)',sal[i][1]);if(v===null)return;sal[i][1]=+v||0;saveSal()}
+function editPay(){const v=prompt('这个月到手多少 (RM)',pay||'');if(v===null)return;pay=+v||0;saveSal()}
+function unlock(){$('lockView').style.display='none';$('salView').style.display='block';loadSal();renderSal()}
+
+// 设置：目标
+function editGoal(){const c=prompt('信用卡每月目标 (RM)',goal(GK_C)||'');if(c===null)return;const d=prompt('日常每月目标 (RM)',goal(GK_D)||'');
+ D.settings[GK_C]=+c||'';queue({action:'setting',key:GK_C,value:+c||''});if(d!==null){D.settings[GK_D]=+d||'';queue({action:'setting',key:GK_D,value:+d||''})}persist();renderAll()}
+
+// 统计
+let statOff=0;function statM(d){statOff=Math.min(0,statOff+d);renderStats()}
+function renderStats(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+statOff,1),ym=ymd(d).slice(0,7),pm=ymd(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7);
+ $('statT').textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月';
+ const cats={};live().filter(r=>isC(r)&&r.date.startsWith(ym)).forEach(r=>cats[r.category]=(cats[r.category]||0)+(+r.amount||0));
+ const tot=Object.values(cats).reduce((a,b)=>a+b,0),COL=['#A98BFF','#FF8A3D','#FFC93C','#FF6F9C','#7EE0C3','#6FC3FF'];
+ let off=25,arcs='',leg='';Object.entries(cats).sort((a,b)=>b[1]-a[1]).forEach(([k,v],i)=>{const p=v/tot*100,c=COL[i%COL.length];
+  arcs+=`<circle r="15.9" cx="21" cy="21" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`;off-=p;
+  leg+=`<div><span style="color:${c}">●</span> ${k} RM${rm0(v)} · ${Math.round(p)}%</div>`});
+ const all=sumIf(r=>r.date.startsWith(ym)),prev=sumIf(r=>r.date.startsWith(pm)),dd=sumIf(r=>isD(r)&&r.date.startsWith(ym));
+ const jar=D.jarMoves.filter(m=>String(m.date).startsWith(ym)&&+m.amount>0).reduce((a,m)=>a+(+m.amount),0);
+ $('statBody').innerHTML=`<h2>信用卡 · 分类</h2><div class="card" style="display:flex;align-items:center;gap:16px">
+  <svg width="116" height="116" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#ffffff14" stroke-width="6"/>${arcs}</svg>
+  <div style="font-size:13px;line-height:2">${leg||'<span style="color:var(--mute)">这个月还没有信用卡记录</span>'}</div></div>
+  <h2>月底总结</h2><div class="card" style="display:flex;align-items:center;gap:10px"><img class="kid float" data-k="jewel" src="img/jewel_06.png" style="width:90px">
+  <div style="font-size:14px;line-height:1.8">这个月共花 <b>RM${rm0(all)}</b><br>其中日常 <b>RM${rm0(dd)}</b>、信用卡 <b>RM${rm0(tot)}</b><br>存进存钱罐 <b style="color:var(--y)">RM${rm0(jar)}</b>${prev?`<br>比上月${all<=prev?'少':'多'}花 <b style="color:var(--o)">RM${rm0(Math.abs(prev-all))}</b> ${all<=prev?'👏':'😅'}`:''}</div></div>`}
+function exportCSV(){const rows=[['日期','户口','分类','金额','备注']].concat(live().sort((a,b)=>a.date<b.date?-1:1).map(r=>[r.date,r.account,r.category,r.amount,r.note]));
+ const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ZOX小本流水.csv';a.click()}
+
+function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();if($('salView').style.display==='block'){loadSal();renderSal()}}
 
 // 15 图鉴翻牌解锁
 const SC=[['s_fuel','打油',1],['s_veg','买菜',1],['s_shop','购物',1],['s_eat','吃饭',1],['s_car','车保险',1],['s_life','人寿保险',0],['s_home','家保险',0]];
@@ -388,8 +487,10 @@ function renderQ(){$('qcnt').textContent=got.length+' / '+QUOTES.length;$('qlist
 
 $('musicBtn').textContent=musicOn?'🎵':'🔇';$('sfxSw').textContent=sfxOn?'开 ›':'关 ›';
 // 紧张感：本月日常预算（示意数字，正式版从表格「总览」读）
-const B={budget:1500,spent:1268,today:38,year:15890,month:12};
-function renderBudget(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0),days=end.getDate()-now.getDate()+1;
+const B={budget:0,spent:0,today:0,year:0,month:1};
+function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft').innerHTML='<small>RM</small>—';$('bLeft').style.color='#7EE0C3';$('bBar').style.width='0';
+ $('bDay').textContent='—';$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent='—';$('bMsg').textContent='先在「设置 → 每月目标」填日常每月要花多少 👉';$('bMsg').style.color='#FFC93C';$('bMsg').onclick=editGoal;
+ $('bYear').textContent='RM'+rm0(B.year);$('bAvg').textContent='RM'+rm0(B.year/B.month);return}$('bMsg').onclick=null;const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0),days=end.getDate()-now.getDate()+1;
  const left=B.budget-B.spent,pct=B.spent/B.budget,perDay=Math.max(0,left/days),passed=(now.getDate()-1)/end.getDate();
  const st=pct>1?'over':pct>.8?'warn':pct>.5?'mid':'ok',col={ok:'#7EE0C3',mid:'#FFC93C',warn:'#FF8A3D',over:'#FF4D6D'}[st];
  const kid={ok:'any_04',mid:'any_08',warn:'any_15',over:'any_14'}[st].replace('any_08','any_07');
@@ -397,11 +498,10 @@ function renderBudget(){const now=new Date(),end=new Date(now.getFullYear(),now.
  const ahead=pct>passed+.1?` · 比时间进度快了 ${Math.round((pct-passed)*100)}%`:'';
  $('budget').className='budget '+st;$('bLeft').innerHTML=`<small>RM</small>${left<0?'-':''}${Math.abs(left).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}`;$('bLeft').style.color=col;
  $('bBar').style.width=Math.min(100,pct*100)+'%';$('bBar').style.background=col;$('bToday').style.left=(passed*100)+'%';
- $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+B.today;$('bDays').textContent=days+' 天';
+ $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
-function simSpend(v){B.spent+=v;B.today+=v;B.year+=v;renderBudget();if(v>0){navigator.vibrate&&navigator.vibrate(B.spent>B.budget?[60,40,60]:20);sfx(B.spent>B.budget?'boing':'coin')}}
-renderBudget();
+renderAll();syncNow(true);
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
