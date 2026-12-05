@@ -126,6 +126,19 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .warnline{margin-top:10px;font-size:13px;font-weight:800;display:flex;gap:6px;align-items:center}
 .yearline{font-size:12px;color:var(--mute);margin-top:10px;display:flex;justify-content:space-between}
 .sim{display:flex;gap:6px;margin-top:10px}.sim button{flex:1;border:1px dashed #ffffff40;background:none;color:var(--mute);border-radius:10px;padding:6px;font-size:11px;cursor:pointer}
+.pet{display:flex;gap:12px;align-items:center;cursor:pointer}.pimg{position:relative;width:86px;flex:none}.pimg img{width:86px;display:block;transition:filter .4s}.pet.sad .pimg img{filter:grayscale(.7) brightness(.8)}
+.mood{position:absolute;right:-4px;top:-4px;font-size:20px}.pinfo{flex:1;min-width:0}.prow{display:flex;justify-content:space-between;align-items:center}.prow b{font-size:18px;color:var(--y)}
+.fire{font-weight:800;font-size:14px;background:#ff8a3d22;color:var(--o);border-radius:99px;padding:3px 10px}.fire.hot{animation:beat 1s infinite}
+.xp{height:8px;border-radius:9px;background:#ffffff14;margin:6px 0;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#FFC93C,#FF8A3D);border-radius:9px;transition:width .6s}
+.pbtns{display:flex;gap:6px;margin-top:6px}.gacha{background:linear-gradient(90deg,#A98BFF,#FF6F9C)!important;color:#fff!important}.gacha.has{animation:beat 1.2s infinite}
+.tasks .t1{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10}.tasks .t1:last-of-type{border:0}.tasks .ck{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff33;display:grid;place-items:center;font-size:13px;flex:none}.tasks .ok .ck{background:var(--y);border-color:var(--y);color:#1E1A2E}.tasks .ok span{text-decoration:line-through;color:var(--mute)}
+.chest{width:100%;margin-top:8px;border:0;border-radius:14px;padding:11px;font-weight:800;font-size:15px;background:#ffffff10;color:var(--mute)}.chest.ready{background:linear-gradient(90deg,#FFC93C,#FF8A3D);color:#1E1A2E;animation:beat 1s infinite;cursor:pointer}
+.chal .cbar{height:10px;border-radius:9px;background:#ffffff14;margin:8px 0;overflow:hidden}.chal .cbar i{display:block;height:100%;border-radius:9px}
+.medals{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;font-size:20px}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.stk div{aspect-ratio:1;border-radius:10px;background:#ffffff08;display:grid;place-items:center;font-size:12px;color:#ffffff30}.stk img{width:100%}
+.gbox{position:fixed;inset:0;z-index:30;background:#000c;display:none;place-items:center}.gbox.on{display:grid}.gbox .ball{width:150px;height:150px;border-radius:50%;background:linear-gradient(180deg,#FF6F9C 50%,#fff 50%);border:6px solid #1E1A2E;box-shadow:0 0 0 4px #fff3;animation:shake .5s 3;margin:auto}
+.gbox .res{text-align:center;display:none}.gbox.open .ball{display:none}.gbox.open .res{display:block;animation:gpop .5s cubic-bezier(.3,1.5,.5,1)}.gbox .res img{width:190px}.gbox .res b{display:block;font-size:18px;margin:6px 0}
+@keyframes gpop{from{transform:scale(.3);opacity:0}}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 </style>
 </head>
 <body>
@@ -136,6 +149,12 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 
 <!-- 首页 -->
 <section class="screen on" id="home">
+  <div class="card pet" id="pet" onclick="petTap()">
+    <div class="pimg"><img id="petImg" src="img/any_04.png"><span class="mood" id="petMood"></span></div>
+    <div class="pinfo"><div class="prow"><b id="petLv">Lv1</b><span class="fire" id="fire">🔥 0 天</span></div>
+      <div class="xp"><i id="xpBar"></i></div><div class="sub" id="petSay"></div>
+      <div class="pbtns"><button class="pill gacha" id="gachaBtn" onclick="event.stopPropagation();gacha()">🎰 扭蛋 ×0</button><button class="pill" onclick="event.stopPropagation();go('fam')">贴纸 <span id="stkN">0</span></button></div></div>
+  </div>
   <div class="budget" id="budget">
     <div class="row1"><div><div class="lbl">本月日常 · 还能用</div><div class="left-amt" id="bLeft"></div></div><img class="kid float" id="bKid" data-k="any" src="img/any_04.png"></div>
     <div class="meter"><i id="bBar"></i><b id="bToday"></b></div>
@@ -143,6 +162,10 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
     <div class="warnline" id="bMsg"></div>
     <div class="yearline"><span>今年日常累计 <b id="bYear"></b></span><span>平均每月 <b id="bAvg"></b></span></div>
   </div>
+  <h2>今日任务 <span style="font-size:12px;color:var(--mute)" id="taskN"></span></h2>
+  <div class="card tasks" id="tasks"></div>
+  <h2>本周挑战 <span style="font-size:12px;color:var(--y)" id="medalN"></span></h2>
+  <div class="card chal" id="chal"></div>
   <h2 id="accT">本月已花</h2>
   <div class="acc" id="acc">
     <div class="card"><img class="kid float" data-k="jewel" src="img/jewel_06.png"><span class="tag" style="background:#a98bff22;color:var(--p)">💳 信用卡</span>
@@ -210,6 +233,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 <section class="screen" id="stats">
   <div class="month"><button onclick="statM(-1)">‹</button><span id="statT"></span><button onclick="statM(1)">›</button></div>
   <div id="statBody"></div>
+  <button class="cta" onclick="reportCard()">⭐ 生成这个月的成绩单</button>
   <button class="cta ghost" onclick="exportCSV()">导出 Excel</button>
 </section>
 
@@ -221,6 +245,8 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
   <div class="famrow"><b style="color:var(--y)">Lumi 家<br><small style="font-weight:500;color:var(--mute)">存钱罐</small></b><img class="kid" data-k="lumi" src="img/lumi_01.png"><img class="kid" data-k="lumA" src="img/lumA_01.png"><img class="kid" data-k="lumB" src="img/lumB_01.png"></div>
   <h2>场景图鉴 <span style="font-size:12px" id="cnt"></span></h2>
   <div class="fam" id="cards"></div>
+  <h2>贴纸收集 <span style="font-size:12px" id="stkCnt"></span></h2>
+  <div class="card stk" id="stkGrid"></div>
   <h2>签到语录 <span style="font-size:12px" id="qcnt"></span></h2>
   <div class="card list" id="qlist"></div>
 </section>
@@ -235,7 +261,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
     <div class="row"><div class="av" style="background:#a98bff22"><img src="img/jewel_17.png"></div><div class="t">信用卡分类<span>打油、买菜、购物、吃饭 · 可新增</span></div><div class="m">›</div></div>
     <div class="row" onclick="editGoal()"><div class="av" style="background:#ff8a3d22"><img src="img/any_17.png"></div><div class="t">每月目标<span id="goalTxt"></span></div><div class="m">✏️</div></div>
     <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumi_17.png"></div><div class="t">存钱罐固定金额<span>人寿 150 · 车 100 · 家 120 · 追星 80</span></div><div class="m">›</div></div>
-    <div class="row"><div class="av" style="background:#ffffff10"><img src="img/anyB_20.png"></div><div class="t">晚上提醒记账<span>每天 21:00 · 「今天记账了吗～」</span></div><div class="m">›</div></div>
+    <div class="row" onclick="setRemind()"><div class="av" style="background:#ffffff10"><img src="img/anyB_20.png"></div><div class="t">晚上 9 点提醒记账<span id="remTxt"></span></div><div class="m">🚪</div></div>
     <div class="row" onclick="askPin()"><div class="av" style="background:#ffffff10"><img src="img/jewA_06.png"></div><div class="t">Google 表格同步<span id="syncTxt"></span></div><div class="m">🔑</div></div>
   </div>
 </section>
@@ -254,6 +280,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 <div class="sign" id="sign"><div class="box"><small id="signD">12 月 5 日 · 今日签到</small><img id="signImg" src="img/any_01.png"><q id="signQ"></q><small id="signWho"></small><button class="cta" onclick="takeSign()">收下 ✨</button></div></div>
 <div class="sign" id="ask"><div class="box"><img id="askImg" src="img/lumi_18.png" style="width:130px"><q id="askT" style="font-size:16px"></q><small id="askS"></small><div style="display:flex;gap:8px"><button class="cta ghost" onclick="$('ask').classList.remove('on')">取消</button><button class="cta" id="askOk">确定</button></div></div></div>
 <div class="sign fm" id="form"><div class="box"><img id="fmImg" src="img/any_17.png" style="width:110px"><q id="fmT" style="font-size:16px"></q><div id="fmBody"></div><div class="err" id="fmErr"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="fmNo">取消</button><button class="cta" id="fmOk">好了 ✓</button></div></div></div>
+<div class="gbox" id="gbox" onclick="if(this.classList.contains('open'))this.classList.remove('on')"><div><div class="ball"></div><div class="res"><img id="gImg"><b id="gT"></b><small id="gS" style="color:var(--mute)"></small><p style="color:var(--mute);font-size:12px">点一下继续</p></div></div></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
 </div>
 
@@ -400,10 +427,10 @@ function save(){const v=+amt;if(!(v>0)){sfx('boing');return}
  navigator.vibrate&&navigator.vibrate(30);sfx('ding');
  const cat=mode?document.querySelector('.cat.on').textContent.trim():'',note=mode?'':$('noteIn').value.trim();
  const r={date:recDate,account:mode?'信用卡':'日常',category:cat,amount:v,note,id:uid(),void:false};
- D.records.push(r);persist();queue({action:'add',rows:[r]});
+ D.records.push(r);persist();queue({action:'add',rows:[r]});G.tickets+=1;G.xp+=10;saveG();
  closeAdd();amt='0';A.textContent='0';$('noteIn').value='';renderAll();
  if(!mode&&B.budget&&B.spent>B.budget)navigator.vibrate&&navigator.vibrate([60,40,60]);
- setTimeout(()=>pop(mode?scene:'any_04',mode?'记好了 RM'+v+'！谢谢你～':'日常记好了 RM'+v+'！'),250)}
+ setTimeout(()=>pop(mode?scene:'any_04',(mode?'记好了 RM'+v+'！':'日常记好了 RM'+v+'！')+' +10 经验 · 扭蛋 +1 🎰'),250)}
 
 // 存钱罐
 const JLOOK={'jar-life':{who:'lumB',pic:'s_life',c:'#A98BFF'},'jar-car':{who:'lumA',pic:'s_car',c:'#FF8A3D'},'jar-home':{who:'lumi',pic:'s_home',c:'#FFC93C'},'jar-idol':{who:'lumi',pic:'lumi_18',c:'#FF6F9C'}};
@@ -423,7 +450,7 @@ function renderJars(){const act=D.jars.filter(j=>j.status!=='已完成'),done=D.
 const J=id=>D.jars.find(j=>j.id===id);
 function move(id,v,action,reason){const j=J(id),m={date:ymd(new Date()),jarId:id,jarName:j.name,amount:v,action,reason:reason||'',id:uid()};
  D.jarMoves.push(m);persist();queue({action:'jarMove',rows:[m]});renderAll()}
-function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');
+function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');addXP(15);
  if(g&&before<g&&jarSaved(j)>=g)setTimeout(()=>celebrate(jarLook(j).who+'_19',j.name+' 存满了！'),300);else pop(jarLook(j).who+'_04',j.name+' 存入 RM'+rm0(v)+'！')}
 async function depAsk(id){const j=J(id),v=await ui(jarLook(j).who+'_04','存进「'+j.name+'」',[{l:'存入多少 (RM)',t:'num',ph:'例：200',chips:[50,100,200,500],need:1}]);if(v)dep(id,+v[0])}
 async function withdraw(id){const j=J(id),v=await ui(jarLook(j).who+'_18','从「'+j.name+'」取出',[{l:'取出多少 (RM)',t:'num',ph:'例：1200',need:1},{l:'取出原因',ph:'例：付车保险',chips:['付保险','急用','换罐'],need:1}]);if(!v)return;move(id,-v[0],'取出',v[1]);pop(jarLook(j).who+'_18','取出 RM'+rm0(v[0]))}
@@ -477,13 +504,105 @@ function exportCSV(){const rows=[['日期','户口','分类','金额','备注']]
  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ZOX小本流水.csv';a.click()}
 
-function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();if($('salView').style.display==='block'){loadSal();renderSal()}}
+// ===== 游戏：养成、连续火焰、每日任务、扭蛋、挑战、说话、提醒、成绩单 =====
+const G=Object.assign({xp:0,tickets:0,stk:[],medals:[],task:{},tdone:'',chalDone:[],fireMs:[]},JSON.parse(LS.zoxG||'{}'));
+const saveG=()=>LS.zoxG=JSON.stringify(G);
+const NUMS=['01','02','03','04','05','06','07','09','10','12','13','14','15','16','17','18','19','20'];
+const ALLSTK=IDS.flatMap(k=>NUMS.map(n=>k+'_'+n));
+const lvOf=x=>Math.floor(Math.sqrt(x/30))+1,xpAt=l=>30*(l-1)*(l-1);
+function addXP(n,why){const l0=lvOf(G.xp);G.xp+=n;saveG();const l1=lvOf(G.xp);renderGame();
+ if(l1>l0)setTimeout(()=>{G.tickets+=1;saveG();renderGame();celebrate('any_19','升到 Lv'+l1+' 了！送你 1 次扭蛋 🎰')},900)}
+function dayList(){return new Set(live().map(r=>r.date).concat(D.jarMoves.map(m=>String(m.date))))}
+function streak(){const s=dayList();let d=new Date(),n=0;if(!s.has(ymd(d)))d.setDate(d.getDate()-1);while(s.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function idleDays(){const s=[...dayList()].sort();if(!s.length)return 0;return Math.round((new Date(ymd(new Date())+'T00:00:00')-new Date(s.pop()+'T00:00:00'))/864e5)}
+const MS=[[3,'s_car'],[7,'s_life'],[14,'s_home'],[30,null],[60,null],[100,null]];
+function checkFire(){const n=streak();MS.forEach(([m,sc])=>{if(n>=m&&!G.fireMs.includes(m)){G.fireMs.push(m);G.tickets+=m>=30?3:1;saveG();
+ if(sc){const i=SC.findIndex(x=>x[0]===sc);if(i>=0)SC[i][2]=1;LS.zoxSC=JSON.stringify(SC.map(x=>x[2]))}
+ setTimeout(()=>celebrate('any_19','连续记账 '+m+' 天 🔥'+(sc?' 解锁新场景！':'')+' 送你扭蛋 ×'+(m>=30?3:1)),1200)}})}
+// A 养成
+function renderGame(){const l=lvOf(G.xp),a=xpAt(l),b=xpAt(l+1),idle=idleDays(),n=streak();
+ const st=idle>=3?['any_14','😴','好几天没记账了…我好累 💤 快来喂我一笔吧']:idle===2?['any_07','🥺','昨天没来…今天记一笔好吗？']:
+  l>=10?['any_19','👑','我们是记账大师！']:l>=5?['any_05','😎','状态超好，今天也一起记！']:['any_04','😊','每记一笔，我就长大一点 ✨'];
+ $('pet').classList.toggle('sad',idle>=3);$('petImg').src='img/'+st[0]+'.png';$('petMood').textContent=st[1];$('petSay').textContent=st[2];
+ $('petLv').textContent='Lv'+l+' · Any';$('xpBar').style.width=((G.xp-a)/(b-a)*100)+'%';
+ $('fire').textContent='🔥 连续 '+n+' 天';$('fire').classList.toggle('hot',n>=3);
+ $('gachaBtn').textContent='🎰 扭蛋 ×'+G.tickets;$('gachaBtn').classList.toggle('has',G.tickets>0);$('stkN').textContent=G.stk.length+'/'+ALLSTK.length;
+ renderTasks();renderChal()}
+function petTap(){sfx('tap');const el=$('petImg');el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');pop('any_05',rnd(['摸摸头～ 今天记账了吗？','再记一笔我就升级啦！','你是我见过最会存钱的人 ✨','偷偷告诉你：扭蛋有稀有贴纸哦']))}
+// C 每日任务
+function tasksNow(){const t=ymd(new Date());const per=B.budget?Math.max(0,(B.budget-B.spent+B.today)/Math.max(1,new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()-new Date().getDate()+1)):0;
+ return[['记一笔账',live().some(r=>r.date===t)],['今天日常没超出每天额度',live().some(r=>r.date===t)&&(!B.budget||B.today<=per)],['存一次存钱罐',D.jarMoves.some(m=>String(m.date)===t&&+m.amount>0)]]}
+function renderTasks(){const ts=tasksNow(),all=ts.every(x=>x[1]),got=G.tdone===ymd(new Date());
+ $('taskN').textContent=ts.filter(x=>x[1]).length+' / 3';
+ $('tasks').innerHTML=ts.map(x=>`<div class="t1 ${x[1]?'ok':''}"><div class="ck">${x[1]?'✓':''}</div><span>${x[0]}</span></div>`).join('')+
+ `<button class="chest ${all&&!got?'ready':''}" onclick="openChest()">${got?'✅ 今天的宝箱开过了':all?'🎁 开宝箱！':'🎁 3 个都完成就能开宝箱'}</button>`}
+function openChest(){const ts=tasksNow();if(!ts.every(x=>x[1])||G.tdone===ymd(new Date()))return sfx('boing');G.tdone=ymd(new Date());G.tickets+=2;saveG();addXP(40);
+ celebrate('lumi_19','宝箱打开！+40 经验 · 扭蛋 ×2 🎰')}
+// D 扭蛋
+function gacha(){if(G.tickets<1){pop('jewel_15','没有扭蛋了～去记一笔就有！');return sfx('boing')}G.tickets--;saveG();
+ const k=rnd(ALLSTK),isNew=!G.stk.includes(k);if(isNew)G.stk.push(k);else G.xp+=5;saveG();
+ const g=$('gbox');g.classList.remove('open');g.classList.add('on');$('gImg').src='img/'+k+'.png';
+ $('gT').textContent=isNew?'新贴纸！'+NAME[k.split('_')[0]]:'重复了～变成 5 经验';$('gS').textContent='收集 '+G.stk.length+' / '+ALLSTK.length;
+ sfx('key');setTimeout(()=>{g.classList.add('open');sfx(isNew?'fanfare':'coin');if(isNew)confetti(40)},1500);renderGame();renderStk()}
+function renderStk(){$('stkCnt').textContent=G.stk.length+' / '+ALLSTK.length;$('stkGrid').innerHTML=ALLSTK.map(k=>G.stk.includes(k)?`<div><img src="img/${k}.png"></div>`:'<div>?</div>').join('')}
+// E 本周挑战
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+const chalLimit=()=>B.budget?Math.round(B.budget/4.3/10)*10:200;
+function weekSpend(ws){const a=ymd(ws),e=new Date(ws);e.setDate(e.getDate()+7);const b=ymd(e);return sumIf(r=>isD(r)&&r.date>=a&&r.date<b)}
+function renderChal(){const ws=weekStart(new Date()),lim=chalLimit(),sp=weekSpend(ws),p=Math.min(100,sp/lim*100),left=7-((new Date().getDay()+6)%7);
+ const lw=new Date(ws);lw.setDate(lw.getDate()-7);const lk=ymd(lw);
+ if(!G.chalDone.includes(lk)&&live().some(r=>isD(r)&&r.date>=lk&&r.date<ymd(ws))){G.chalDone.push(lk);if(weekSpend(lw)<=lim){G.medals.push(lk);G.tickets+=2;saveG();setTimeout(()=>celebrate('jewel_19','上周挑战成功！得到勋章 🏅'),1500)}else saveG()}
+ const col=p>100?'#FF4D6D':p>80?'#FF8A3D':'#7EE0C3';$('medalN').textContent=G.medals.length?'🏅 ×'+G.medals.length:'';
+ $('chal').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:700"><span>这周日常不超过 RM${lim}</span><span style="color:${col}">RM${rm0(sp)}</span></div>
+  <div class="cbar"><i style="width:${p}%;background:${col}"></i></div><div class="sub">${sp>lim?'😣 这周挑战失败了，下周再来！':'还剩 '+left+' 天 · 还能花 RM'+rm0(lim-sp)+' · 成功得勋章 + 扭蛋 ×2'}</div>
+  ${G.medals.length?`<div class="medals">${G.medals.map(()=>'🏅').join('')}</div>`:''}`}
+// F 小孩按花费说话
+function smartLines(){const t=ymd(new Date()),y=ymd(new Date(Date.now()-864e5)),ws=weekStart(new Date()),lw=new Date(ws);lw.setDate(lw.getDate()-7);
+ const out=[[],[],[]],cat={};live().filter(r=>isC(r)&&r.date.startsWith(t.slice(0,7))).forEach(r=>cat[r.category]=(cat[r.category]||0)+(+r.amount));
+ const top=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];if(top)out[0].push(`这个月${top[0]}花最多：RM${rm0(top[1])}`);
+ const cg=goal(GK_C),cm=sumIf(r=>isC(r)&&r.date.startsWith(t.slice(0,7)));if(cg)out[0].push(cm>cg?'信用卡超出 RM'+rm0(cm-cg)+' 了 😱':'信用卡还可以花 RM'+rm0(cg-cm));
+ const td=live().filter(r=>r.date===t).length;out[1].push(td?`今天记了 ${td} 笔 👍`:'今天还没记账哦～');
+ const tw=weekSpend(ws),pw=weekSpend(lw);if(pw)out[1].push(tw<=pw?`这周比上周省了 RM${rm0(pw-tw)} 👏`:`这周比上周多花 RM${rm0(tw-pw)} 😅`);
+ if(B.budget){const per=Math.max(0,(B.budget-B.spent)/Math.max(1,new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()-new Date().getDate()+1));out[1].push('今天最多花 RM'+rm0(per+B.today))}
+ const yd=sumIf(r=>r.date===y);if(yd)out[1].push('昨天花了 RM'+rm0(yd));
+ D.jars.filter(j=>j.status!=='已完成'&&+j.goal).forEach(j=>{const s=jarSaved(j),g=+j.goal;out[2].push(s>=g?j.name+'存满啦！🎉':j.name+'还差 RM'+rm0(g-s))});
+ if(!out[2].length)out[2].push('给存钱罐设个目标吧～');if(!out[0].length)out[0].push('刷卡前先想想哦 💳');
+ return out}
+talk=function(){const L=smartLines();[0,1,2].forEach(i=>{const b=$('b'+i);b.style.display=i===li%3?'block':'none';b.textContent=L[i][Math.floor(li/3)%L[i].length];b.style.animation='none';void b.offsetWidth;b.style.animation=''});li++};
+// G 晚上提醒
+function remindOn(){return LS.zoxRemind==='1'}
+async function setRemind(){if(remindOn()){LS.zoxRemind='0';renderRemind();return}
+ if(!('Notification' in window)){pop('anyB_15','这台手机的浏览器不支持通知，先把 App 加到主画面再试');return}
+ const p=await Notification.requestPermission();if(p!=='granted'){pop('anyB_15','没有允许通知，可以去手机设置打开');return}
+ LS.zoxRemind='1';renderRemind();pop('anyB_04','好！晚上 9 点我来敲门 🚪')}
+function renderRemind(){$('remTxt').textContent=remindOn()?'已开 · 每天 21:00 · 「Any 在等你记账～」':'点这里打开 · 每天 21:00 提醒'}
+function checkRemind(){const n=new Date(),t=ymd(n);if(!remindOn()||n.getHours()<21||LS.zoxRemDay===t||live().some(r=>r.date===t))return;LS.zoxRemDay=t;
+ const o={body:'今天还没记账哦，点我马上记一笔 ✏️',icon:'img/any_01.png',tag:'zox'};
+ (navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Any 在等你记账～',o)):Promise.reject()).catch(()=>{try{new Notification('Any 在等你记账～',o)}catch(e){}})}
+if(location.hash==='#add')setTimeout(openAdd,1300);
+// H 月底成绩单
+async function reportCard(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+statOff,1),ym=ymd(d).slice(0,7),pm=ymd(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7);
+ const all=sumIf(r=>r.date.startsWith(ym)),prev=sumIf(r=>r.date.startsWith(pm)),dd=sumIf(r=>isD(r)&&r.date.startsWith(ym)),dg=goal(GK_D);
+ const cat={};live().filter(r=>isC(r)&&r.date.startsWith(ym)).forEach(r=>cat[r.category]=(cat[r.category]||0)+(+r.amount));const top=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
+ const jar=D.jarMoves.filter(m=>String(m.date).startsWith(ym)&&+m.amount>0).reduce((a,m)=>a+(+m.amount),0),days=new Set(live().filter(r=>r.date.startsWith(ym)).map(r=>r.date)).size;
+ let star=1+(dg&&dd<=dg?1:0)+(prev&&all<=prev?1:0)+(jar>0?1:0)+(days>=20?1:0);
+ const c=document.createElement('canvas');c.width=720;c.height=1080;const x=c.getContext('2d');
+ const gr=x.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#3a2f60');gr.addColorStop(1,'#1E1A2E');x.fillStyle=gr;x.fillRect(0,0,720,1080);
+ const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/'+(star>=4?'any_19':star>=3?'any_05':'any_07')+'.png'});
+ x.textAlign='center';x.fillStyle='#FFC93C';x.font='bold 44px sans-serif';x.fillText('ZØX小本 · 成绩单',360,90);x.fillStyle='#fff';x.font='bold 32px sans-serif';x.fillText(d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月',360,145);
+ if(img)x.drawImage(img,210,170,300,300);x.font='64px sans-serif';x.fillText('⭐'.repeat(star)+'☆'.repeat(5-star),360,540);
+ const L=[['这个月共花','RM'+rm0(all)],['日常',  'RM'+rm0(dd)+(dg?' / 目标 '+rm0(dg):'')],['花最多',top?top[0]+' RM'+rm0(top[1]):'—'],['存进存钱罐','RM'+rm0(jar)],['比上个月',prev?(all<=prev?'省了 RM':'多花 RM')+rm0(Math.abs(prev-all)):'—'],['记账天数',days+' 天']];
+ L.forEach((l,i)=>{const y=620+i*68;x.fillStyle='#ffffff12';x.fillRect(70,y-44,580,58);x.textAlign='left';x.fillStyle='#bbb';x.font='28px sans-serif';x.fillText(l[0],95,y);x.textAlign='right';x.fillStyle='#fff';x.font='bold 30px sans-serif';x.fillText(l[1],625,y)});
+ x.textAlign='center';x.fillStyle='#FF8A3D';x.font='bold 30px sans-serif';x.fillText(star>=4?'太厉害了！下个月继续 👑':star>=3?'做得不错，再加把劲！':'下个月我们一起努力 💪',360,1050);
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='ZOX成绩单-'+ym+'.png';a.click();celebrate(star>=4?'any_19':'any_05','成绩单 '+star+' 颗星！已存成图片')}
+
+function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();checkFire();renderGame();renderStk();renderRemind();checkRemind();if($('salView').style.display==='block'){loadSal();renderSal()}}
 
 // 15 图鉴翻牌解锁
-const SC=[['s_fuel','打油',1],['s_veg','买菜',1],['s_shop','购物',1],['s_eat','吃饭',1],['s_car','车保险',1],['s_life','人寿保险',0],['s_home','家保险',0]];
+const SC=[['s_fuel','打油',1],['s_veg','买菜',1],['s_shop','购物',1],['s_eat','吃饭',1],['s_car','车保险',1],['s_life','人寿保险',0],['s_home','家保险',0]];try{JSON.parse(LS.zoxSC||'[]').forEach((v,k)=>{if(v&&SC[k])SC[k][2]=1})}catch(e){}
 function renderFam(){$('cnt').textContent=SC.filter(s=>s[2]).length+' / '+SC.length;
  $('cards').innerHTML=SC.map((s,i)=>`<div class="f ${s[2]?'open':''}" onclick="flip(${i},this)"><div class="in"><div class="fr">？<span>点我解锁</span></div><div class="bk"><img src="img/${s[0]}.png">${s[1]}</div></div></div>`).join('');renderQ()}
-function flip(i,el){if(SC[i][2])return;SC[i][2]=1;el.classList.add('open');sfx('flip');setTimeout(()=>{confetti(40);pop(SC[i][0],'解锁新场景：'+SC[i][1]+'！');$('cnt').textContent=SC.filter(s=>s[2]).length+' / '+SC.length},500)}
+function flip(i,el){if(SC[i][2])return;SC[i][2]=1;LS.zoxSC=JSON.stringify(SC.map(x=>x[2]));el.classList.add('open');sfx('flip');setTimeout(()=>{confetti(40);pop(SC[i][0],'解锁新场景：'+SC[i][1]+'！');$('cnt').textContent=SC.filter(s=>s[2]).length+' / '+SC.length},500)}
 
 // 16 每日签到
 const QUOTES=[['any','今天也是会存钱的一天！'],['anyA','先付自己，再付别人 💪'],['anyB','记账不是限制，是自由'],['jewel','刷卡前，先问问自己真的需要吗？'],['jewA','买菜货比三家，省下的都是奶茶钱'],['jewB','油价会涨，但我们会更聪明'],['lumi','每存一块钱，离梦想近一步 ⭐'],['lumA','保险存满，开车更安心 🚗'],['lumB','照顾好自己，就是最好的投资']];
@@ -512,7 +631,7 @@ function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft
  $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
-renderAll();syncNow(true);
+renderAll();syncNow(true);setInterval(checkRemind,60000);
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
