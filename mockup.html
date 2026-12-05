@@ -162,6 +162,25 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
 .fh,.list .row{min-height:44px}
 @media (max-width:360px){.screen{padding:0 14px}.amt{font-size:28px}.room .who img{width:80px}.acc .kid{width:70px}}
 @media (display-mode:standalone){body{background:var(--bg)}}
+
+/* 左滑修改/删除 */
+.sw{position:relative;overflow:hidden;border-radius:12px}.swa{position:absolute;right:0;top:0;bottom:0;display:flex}.swa button{border:0;width:64px;font-weight:800;font-size:13px;color:#fff;cursor:pointer}.swa .e{background:#A98BFF}.swa .d{background:#FF4D6D}
+.swc{position:relative;background:var(--card);transition:transform .35s cubic-bezier(.3,1.4,.5,1);touch-action:pan-y}.sw.open .swc{transform:translateX(-128px)}
+.swhint{font-size:11px;color:var(--mute);text-align:center;margin-top:6px}
+.flow .fr .sw .swc{background:var(--card)}
+/* 动画加强 */
+.screen.on>*{animation:rise .45s cubic-bezier(.3,1.3,.5,1) both}.screen.on>*:nth-child(2){animation-delay:.05s}.screen.on>*:nth-child(3){animation-delay:.1s}.screen.on>*:nth-child(4){animation-delay:.15s}.screen.on>*:nth-child(5){animation-delay:.2s}.screen.on>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}}
+#add.screen.on>*{animation:none}
+.flycoin{position:fixed;z-index:50;font-size:28px;pointer-events:none;transition:transform .8s cubic-bezier(.5,-.4,.6,1),opacity .8s}
+.bump{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}@keyframes bump{40%{transform:scale(1.06)}}
+.xp i{position:relative;overflow:hidden}.xp i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:translateX(-100%);animation:shine 2.4s infinite}@keyframes shine{60%,100%{transform:translateX(100%)}}
+.ripple{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(3);opacity:0}}
+button,.pill,.cta{position:relative;overflow:hidden}
+.peek{position:fixed;z-index:7;bottom:calc(78px + env(safe-area-inset-bottom));right:max(8px,calc(50vw - 192px));width:74px;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform:translateY(0)}
+.peek.hide{transform:translateY(130%)}.peek img{width:74px;animation:bob 2.6s ease-in-out infinite}
+.peek .pb{position:absolute;right:62px;bottom:52px;background:#fff;color:#2a2440;font-size:12px;font-weight:700;padding:7px 10px;border-radius:14px 14px 2px 14px;white-space:nowrap;box-shadow:0 4px 14px #0005;opacity:0;transform:scale(.4);transform-origin:right bottom;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.peek.say .pb{opacity:1;transform:scale(1)}
 </style>
 </head>
 <body>
@@ -209,6 +228,7 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
   </div>
   <h2>最近记录 <span style="font-size:12px;color:var(--p);cursor:pointer" onclick="go('stats')">全部 ›</span></h2>
   <div class="card list" id="recent"></div>
+  <div class="swhint">👈 记录往左滑可以修改或删除，点一下也能修改</div>
   <div class="tip" id="syncTip" onclick="syncNow()"></div>
 </section>
 
@@ -303,9 +323,10 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
 <div class="cele" id="cele" onclick="this.classList.remove('on')"><div class="box"><img id="celeImg" src="img/lumi_19.png"><b id="celeT">存满了！</b><p>点一下继续</p></div></div>
 <div class="sign" id="sign"><div class="box"><small id="signD">12 月 5 日 · 今日签到</small><img id="signImg" src="img/any_01.png"><q id="signQ"></q><small id="signWho"></small><button class="cta" onclick="takeSign()">收下 ✨</button></div></div>
 <div class="sign" id="ask"><div class="box"><img id="askImg" src="img/lumi_18.png" style="width:130px"><q id="askT" style="font-size:16px"></q><small id="askS"></small><div style="display:flex;gap:8px"><button class="cta ghost" onclick="$('ask').classList.remove('on')">取消</button><button class="cta" id="askOk">确定</button></div></div></div>
-<div class="sign fm" id="form"><div class="box"><img id="fmImg" src="img/any_17.png" style="width:110px"><q id="fmT" style="font-size:16px"></q><div id="fmBody"></div><div class="err" id="fmErr"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="fmNo">取消</button><button class="cta" id="fmOk">好了 ✓</button></div></div></div>
+<div class="sign fm" id="form"><div class="box"><img id="fmImg" src="img/any_17.png" style="width:110px"><q id="fmT" style="font-size:16px"></q><div id="fmBody"></div><div class="err" id="fmErr"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="fmNo">取消</button><button class="cta" id="fmOk">好了 ✓</button></div><button id="fmDel" style="display:none;margin-top:10px;background:none;border:0;color:#FF4D6D;font-weight:700;font-size:14px;cursor:pointer">🗑 删掉这笔</button></div></div>
 <div class="gbox" id="gbox" onclick="if(this.classList.contains('open'))this.classList.remove('on')"><div><div class="ball"></div><div class="res"><img id="gImg"><b id="gT"></b><small id="gS" style="color:var(--mute)"></small><p style="color:var(--mute);font-size:12px">点一下继续</p></div></div></div>
 <div class="ptr" id="ptr"><img src="img/any_04.png"><span id="ptrT">往下拉刷新</span></div>
+<div class="peek" id="peek" onclick="peekTap()"><span class="pb" id="peekB"></span><img id="peekImg" src="img/any_04.png"></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
 </div>
 
@@ -340,7 +361,7 @@ document.addEventListener('pointerdown',()=>{if(musicOn&&BGM.paused)BGM.play().c
 document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():musicOn&&BGM.play().catch(()=>{})});
 const NAME={any:'Any',anyA:'Any 家·短发',anyB:'Any 家·长发',jewel:'Jewel',jewA:'Jewel 家·猫耳',jewB:'Jewel 家·金发',lumi:'Lumi',lumA:'Lumi 家·墨镜',lumB:'Lumi 家·花朵'};
 const IDS=Object.keys(NAME), rnd=a=>a[Math.floor(Math.random()*a.length)];
-const g=rnd(IDS);$('greet').innerHTML=`<img class="kid" data-k="${g}" src="img/${g}_01.png">${NAME[g]}：嗨～今天也要好好记账哦`;
+const g=Math.random()<.65?'any':rnd(IDS);$('greet').innerHTML=`<img class="kid" data-k="${g}" src="img/${g}_01.png">${NAME[g]}：嗨～今天也要好好记账哦`;
 
 // 2 点小孩：跳一下 + 换表情 + 冒爱心
 document.addEventListener('click',e=>{const k=e.target.closest('.kid');if(!k)return;tapKid(k,e)});
@@ -356,17 +377,17 @@ let li=0;function talk(){[0,1,2].forEach(i=>{const b=$('b'+i);b.style.display=i=
 talk();setInterval(talk,3000);
 
 // 13 换页时那一家的小孩跑过去
-const RUN={home:'any',jars:'lumi',stats:'jewel',set:'anyB',fam:null,salary:'anyA'};
+const RUN={home:'any',jars:'lumi',stats:'any',set:'any',fam:'any',salary:'anyA'};
 function run(id){const r=$('runner'),k=RUN[id]||rnd(IDS);r.src=`img/${k}_04.png`;r.classList.remove('go');void r.offsetWidth;r.classList.add('go');sfx('woosh')}
-function go(id,btn){closeAdd();if(id!=='salary'){$('lockView').style.display='';$('salView').style.display='none'}
+function go(id,btn){setTimeout(()=>{const k=PEEK[id];if(k)peekSay(k[0],k[1])},350);closeAdd();if(id!=='salary'){$('lockView').style.display='';$('salView').style.display='none'}
  document.querySelectorAll('.screen:not(#add)').forEach(s=>s.classList.toggle('on',s.id===id));
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  const nb=btn||[...document.querySelectorAll('nav button')].find(b=>(b.getAttribute('onclick')||'').includes("'"+id+"'"));if(nb)nb.classList.add('on');
  scrollTo(0,0);run(id);if(id==='fam')renderFam()}
 
 const accEl=$('acc');accEl.addEventListener('scroll',()=>{const i=Math.round(accEl.scrollLeft/(accEl.scrollWidth-accEl.clientWidth||1));document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
-function openAdd(){$('add').classList.add('on');$('mask').classList.add('on')}
-function closeAdd(){$('add').classList.remove('on');$('mask').classList.remove('on')}
+function openAdd(){$('peek').classList.add('hide');$('add').classList.add('on');$('mask').classList.add('on')}
+function closeAdd(){$('peek')&&$('peek').classList.remove('hide');$('add').classList.remove('on');$('mask').classList.remove('on')}
 
 // 记一笔
 let amt='0',mode=0,scene='s_fuel',who='jewB';const A=$('amt');
@@ -410,11 +431,11 @@ function renderSync(){const t=!LS.zoxPin?'还没连接 · 点这里输入密码'
  $('syncTxt').textContent=t;$('syncTip').textContent='☁️ '+t}
 
 // 卡通风输入弹窗：ui(小孩图, 标题, [{l:标签, v:默认值, t:'num'|'text'|'date'|'pin', ph:提示, chips:[快捷值]}]) → 返回填好的值，取消返回 null
-function ui(img,title,fields){return new Promise(res=>{$('fmImg').src='img/'+img+'.png';$('fmT').textContent=title;$('fmErr').textContent='';
+function ui(img,title,fields,canDel){return new Promise(res=>{$('fmDel').style.display=canDel?'inline-block':'none';$('fmImg').src='img/'+img+'.png';$('fmT').textContent=title;$('fmErr').textContent='';
  $('fmBody').innerHTML=fields.map((f,i)=>`<label>${f.l}</label><input id="fm${i}" ${f.t==='date'?'type="date"':f.t==='num'?'inputmode="decimal"':f.t==='pin'?'inputmode="numeric" maxlength="6" type="password"':'type="text"'} placeholder="${f.ph||''}">${f.chips?`<div class="chips">${f.chips.map(c=>`<button onclick="$('fm${i}').value='${c}';sfx('key')">${c}</button>`).join('')}</div>`:''}`).join('');
  fields.forEach((f,i)=>$('fm'+i).value=f.v??'');$('form').classList.add('on');sfx('sparkle');setTimeout(()=>{const e=$('fm0');e&&e.focus()},250);
  const done=v=>{$('form').classList.remove('on');res(v)};
- $('fmNo').onclick=()=>done(null);
+ $('fmNo').onclick=()=>done(null);$('fmDel').onclick=()=>done('DEL');
  $('fmOk').onclick=()=>{const v=fields.map((f,i)=>$('fm'+i).value.trim());const bad=fields.findIndex((f,i)=>f.need&&(f.t==='num'?!(+v[i]>0):!v[i]));
   if(bad>=0){$('fmErr').textContent='请填「'+fields[bad].l+'」';sfx('boing');return}done(v)};
  $('fmBody').onkeydown=e=>{if(e.key==='Enter')$('fmOk').click()}})}
@@ -428,9 +449,9 @@ function renderAccounts(){const now=new Date(),ym=ymd(now).slice(0,7),td=ymd(now
  const cM=sumIf(r=>isC(r)&&r.date.startsWith(ym)),cL=sumIf(r=>isC(r)&&r.date.startsWith(lm)),cG=goal(GK_C);
  const dM=sumIf(r=>isD(r)&&r.date.startsWith(ym)),dT=sumIf(r=>isD(r)&&r.date===td),dG=goal(GK_D);
  $('accT').textContent=(now.getMonth()+1)+' 月 · 本月已花';
- $('cAmt').textContent=rm0(cM);$('cSub').textContent=cL?(cM<=cL?'比上月少 RM'+rm0(cL-cM):'比上月多 RM'+rm0(cM-cL)):'信用卡本月';
+ countTo($('cAmt'),cM,rm0);$('cSub').textContent=cL?(cM<=cL?'比上月少 RM'+rm0(cL-cM):'比上月多 RM'+rm0(cM-cL)):'信用卡本月';
  $('cBar').style.width=(cG?Math.min(100,cM/cG*100):0)+'%';$('cGoal').textContent=cG?`目标 RM${rm0(cG)} · 还可以花 RM${rm0(cG-cM)}`:'还没设目标 · 在设置填';
- $('dAmt').textContent=rm0(dM);$('dSub').textContent='今天 RM'+rm(dT);
+ countTo($('dAmt'),dM,rm0);$('dSub').textContent='今天 RM'+rm(dT);
  $('dBar').style.width=(dG?Math.min(100,dM/dG*100):0)+'%';$('dGoal').textContent=dG?`目标 RM${rm0(dG)} · 还可以花 RM${rm0(dG-dM)}`:'还没设目标 · 在设置填';
  B.budget=dG;B.spent=dM;B.today=dT;B.year=sumIf(r=>isD(r)&&r.date.startsWith(ym.slice(0,4)));B.month=now.getMonth()+1;
  $('goalTxt').textContent=`信用卡 ${cG?'RM'+rm0(cG):'未设'} · 日常 ${dG?'RM'+rm0(dG):'未设'}`}
@@ -440,8 +461,17 @@ function renderRecent(){const rows=live().map(r=>({d:r.date,k:'r',r})).concat(D.
   .sort((a,b)=>a.d<b.d?1:-1).slice(0,8);
  $('recent').innerHTML=rows.length?rows.map(x=>{if(x.k==='j'){const m=x.m,j=D.jars.find(j=>j.id===m.jarId)||{};const out=+m.amount<0;
    return `<div class="row"><div class="av" style="background:#ffc93c22"><img src="img/${jarLook(j).who}_04.png"></div><div class="t">${out?'取出':'存入'} ${m.jarName}<span>存钱罐 · ${when(m.date)}${m.reason?' · '+m.reason:''}</span></div><div class="m" style="color:var(--y)">${out?'-':'+'}RM${rm(Math.abs(m.amount))}</div></div>`}
-  const r=x.r,c=isC(r);return `<div class="row" onclick="voidRec('${r.id}')"><div class="av" style="background:${c?'#a98bff22':'#ff8a3d22'}"><img src="img/${c?(CATPIC[r.category]||'jewel_04'):'any_04'}.png"></div><div class="t">${c?r.category:(r.note||'日常')}<span>${r.account} · ${when(r.date)}${c&&r.note?' · '+r.note:''}</span></div><div class="m">-RM${rm(r.amount)}</div></div>`}).join('')
+  const r=x.r,c=isC(r);return `<div class="sw" data-rid="${r.id}"><div class="swa"><button class="e" onclick="editRec('${r.id}')">✏️ 改</button><button class="d" onclick="voidRec('${r.id}')">🗑 删</button></div><div class="row swc" onclick="editRec('${r.id}')"><div class="av" style="background:${c?'#a98bff22':'#ff8a3d22'}"><img src="img/${c?(CATPIC[r.category]||'jewel_04'):'any_04'}.png"></div><div class="t">${c?r.category:(r.note||'日常')}<span>${r.account} · ${when(r.date)}${c&&r.note?' · '+r.note:''}</span></div><div class="m">-RM${rm(r.amount)}</div></div></div>`}).join('')
   :'<div class="row"><div class="t" style="color:var(--mute)">还没有记录 · 按下面 ＋ 记第一笔</div></div>'}
+async function editRec(id){const r=D.records.find(r=>r.id===id);if(!r)return;const c=isC(r);
+ const cats=String(D.settings['信用卡分类']||'打油,买菜,购物,吃饭').split(',').map(x=>x.trim()).filter(Boolean);
+ const f=[{l:'日期',v:r.date,t:'date',need:1},{l:'金额 (RM)',v:r.amount,t:'num',need:1}];
+ if(c)f.push({l:'分类',v:r.category,chips:cats,need:1});f.push({l:'备注',v:r.note||'',ph:c?'例：Shell':'例：停车 + 咖啡'});
+ const v=await ui(c?(CATPIC[r.category]||'jewel_17'):'any_17','修改这笔'+(c?'信用卡':'日常'),f,true);if(!v)return;
+ if(v==='DEL')return voidRec(id);
+ const n={date:v[0],account:r.account,category:c?v[2]:'',amount:+v[1],note:c?v[3]:v[2],id:uid(),void:false};
+ if(n.date===r.date&&n.amount===+r.amount&&n.category===(r.category||'')&&n.note===(r.note||''))return;
+ r.void=true;D.records.push(n);persist();queue({action:'void',id});queue({action:'add',rows:[n]});renderAll();pop(c?'jewel_04':'any_04','改好了！')}
 function voidRec(id){const r=D.records.find(r=>r.id===id);if(!r)return;ask('any_15',`删掉这笔 RM${rm(r.amount)}？`,'表格里会勾「已作废」，不会真的删',()=>{r.void=true;persist();queue({action:'void',id});renderAll()})}
 
 // 记一笔
@@ -453,7 +483,7 @@ function save(){const v=+amt;if(!(v>0)){sfx('boing');return}
  const cat=mode?document.querySelector('.cat.on').textContent.trim():'',note=mode?'':$('noteIn').value.trim();
  const r={date:recDate,account:mode?'信用卡':'日常',category:cat,amount:v,note,id:uid(),void:false};
  D.records.push(r);persist();queue({action:'add',rows:[r]});G.tickets+=1;G.xp+=10;saveG();
- closeAdd();amt='0';A.textContent='0';$('noteIn').value='';renderAll();
+ closeAdd();amt='0';A.textContent='0';$('noteIn').value='';renderAll();if(!mode&&$('home').classList.contains('on'))setTimeout(()=>flyCoin('budget'),150);setTimeout(()=>peekSay(B.budget&&B.spent>B.budget?'any_14':'any_19',B.budget&&B.spent>B.budget?'超支了…明天省一点 🥺':'记好了！你好棒 👏'),2200);
  if(!mode&&B.budget&&B.spent>B.budget)navigator.vibrate&&navigator.vibrate([60,40,60]);
  setTimeout(()=>pop(mode?scene:'any_04',(mode?'记好了 RM'+v+'！':'日常记好了 RM'+v+'！')+' +10 经验 · 扭蛋 +1 🎰'),250)}
 
@@ -535,7 +565,7 @@ function flowHTML(ym){const rs=live().filter(r=>isC(r)&&r.date.startsWith(ym)).s
  if(!rs.length)return '<div class="card sub">这个月还没有信用卡记录</div>';
  return '<div class="card flow">'+Object.entries(g).map(([k,l])=>[k,l,l.reduce((a,r)=>a+(+r.amount||0),0)]).sort((a,b)=>b[2]-a[2]).map(([k,l,v],i)=>
   `<div class="fh" onclick="this.classList.toggle('on');sfx('tap')"><img src="img/${CATPIC[k]||'jewel_04'}.png"><b>${k}<div class="fbar"><i style="width:${v/tot*100}%;background:${COL[i%COL.length]}"></i></div><small style="color:var(--mute);font-weight:500">${l.length} 笔 · ${Math.round(v/tot*100)}% · 点开看明细</small></b><em>RM${rm(v)}</em></div>
-  <div class="fr">${l.map(r=>`<div><span>${r.date.slice(5).replace('-','/')} ${r.note||''}</span><span>RM${rm(r.amount)}</span></div>`).join('')}</div>`).join('')+
+  <div class="fr">${l.map(r=>`<div class="sw" data-rid="${r.id}" style="display:block;padding:0;border:0"><div class="swa"><button class="e" onclick="editRec('${r.id}')">✏️ 改</button><button class="d" onclick="voidRec('${r.id}')">🗑 删</button></div><div class="swc" onclick="editRec('${r.id}')" style="display:flex;justify-content:space-between;padding:7px 0;cursor:pointer;border-bottom:1px dashed #ffffff14"><span>${r.date.slice(5).replace('-','/')} ${r.note||''}</span><span>RM${rm(r.amount)}</span></div></div>`).join('')}</div>`).join('')+
   `<div class="fh" style="cursor:default;border-top:1px solid #ffffff22"><b>信用卡合计</b><em style="color:var(--p)">RM${rm(tot)}</em></div></div>`}
 function exportCSV(){const rows=[['日期','户口','分类','金额','备注']].concat(live().sort((a,b)=>a.date<b.date?-1:1).map(r=>[r.date,r.account,r.category,r.amount,r.note]));
  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
@@ -645,6 +675,32 @@ async function reportCard(){const n=new Date(),d=new Date(n.getFullYear(),n.getM
    const r=await navigator.serviceWorker?.getRegistration?.().catch(()=>null);r&&r.update().catch(()=>{});
    T.textContent='刷新好了！';setTimeout(()=>location.reload(),400)}
   else P.style.transform='translate(-50%,-80px)'})})();
+// 左滑出现「改 / 删」
+(()=>{let el=null,x0=0,y0=0,dx=0,lock=null;
+ addEventListener('touchstart',e=>{const w=e.target.closest('.sw');document.querySelectorAll('.sw.open').forEach(o=>o!==w&&o.classList.remove('open'));
+  if(!w||e.target.closest('.swa'))return el=null;el=w;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;lock=null},{passive:true});
+ addEventListener('touchmove',e=>{if(!el)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(lock===null&&Math.abs(mx)+Math.abs(my)>8)lock=Math.abs(mx)>Math.abs(my);
+  if(!lock)return;dx=mx;const base=el.classList.contains('open')?-128:0,c=el.querySelector('.swc');c.style.transition='none';c.style.transform=`translateX(${Math.max(-150,Math.min(0,base+dx))}px)`},{passive:true});
+ addEventListener('touchend',()=>{if(!el)return;const c=el.querySelector('.swc');c.style.transition='';c.style.transform='';
+  if(lock){const o=el.classList.contains('open');if(!o&&dx<-40){el.classList.add('open');sfx('tap');navigator.vibrate&&navigator.vibrate(10)}else if(o&&dx>30)el.classList.remove('open');
+   el.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}el=null},{passive:true});
+})();
+// 按钮水波纹
+addEventListener('pointerdown',e=>{const b=e.target.closest('button,.pill,.cta');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');
+ s.className='ripple';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),550)});
+// 数字滚动
+function countTo(el,to,fmt){if(!el)return;const from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.innerHTML=fmt(to);return}const t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.innerHTML=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// 记账后金币飞进首页卡片
+function flyCoin(to){const t=$(to);if(!t)return;const r=t.getBoundingClientRect(),c=document.createElement('div');c.className='flycoin';c.textContent='🪙';
+ c.style.left=(innerWidth/2-14)+'px';c.style.top=(innerHeight-90)+'px';document.body.appendChild(c);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${r.left+r.width/2-innerWidth/2}px,${r.top+20-innerHeight+90}px) scale(.6) rotate(540deg)`;c.style.opacity='.2'}));
+ setTimeout(()=>{c.remove();t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');sfx('coin')},820)}
+// Any 常驻右下角，跟着你换页、说话
+const PEEK={home:['any_04','今天也一起记账吧！'],jars:['any_05','存钱罐要喂饱哦 🐷'],stats:['any_17','看看钱都去哪了 👀'],set:['any_06','有什么想调的吗？'],fam:['any_19','收集好多了！'],salary:['any_17','发薪日最开心 💰']};
+let peekT;function peekSay(img,t,ms=2600){const p=$('peek');$('peekImg').src='img/'+img+'.png';$('peekB').textContent=t;p.classList.remove('hide');p.classList.add('say');clearTimeout(peekT);peekT=setTimeout(()=>p.classList.remove('say'),ms)}
+function peekTap(){const el=$('peekImg');el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');sfx('tap');navigator.vibrate&&navigator.vibrate(10);
+ const L=smartLines().flat().concat(['点 ＋ 记一笔吧！','我一直都在这里陪你 ✨','连续记账，我就会升级哦']);peekSay(rnd(['any_05','any_04','any_06','any_19']),rnd(L))}
 function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();checkFire();renderGame();renderStk();renderRemind();checkRemind();if($('salView').style.display==='block'){loadSal();renderSal()}}
 
 // 15 图鉴翻牌解锁
@@ -675,13 +731,13 @@ function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft
  const kid={ok:'any_04',mid:'any_08',warn:'any_15',over:'any_14'}[st].replace('any_08','any_07');
  const msg={ok:'🟢 节奏很好，继续保持！',mid:'🟡 已经用了一半，留意一下～',warn:`🟠 只剩 ${Math.round((1-pct)*100)}%，每天最多花 RM${perDay.toFixed(0)}！`,over:`🔴 已经超支 RM${(-left).toFixed(0)}！这个月先忍一下 😣`}[st];
  const ahead=pct>passed+.1?` · 比时间进度快了 ${Math.round((pct-passed)*100)}%`:'';
- $('budget').className='budget '+st;$('bLeft').innerHTML=`<small>RM</small>${left<0?'-':''}${Math.abs(left).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}`;$('bLeft').style.color=col;
+ $('budget').className='budget '+st;countTo($('bLeft'),left,v=>`<small>RM</small>${v<0?'-':''}${rm(Math.abs(v))}`);$('bLeft').style.color=col;
  $('bBar').style.width=Math.min(100,pct*100)+'%';$('bBar').style.background=col;$('bToday').style.left=(passed*100)+'%';
  $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
 renderAll();syncNow(true);setInterval(checkRemind,60000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
+setTimeout(()=>peekSay('any_04',idleDays()>=2?'你终于来了！我好想你 🥺':'嗨～我是 Any，今天一起记账！',3500),2600);setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
 </html>
