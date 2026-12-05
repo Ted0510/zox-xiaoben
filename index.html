@@ -407,7 +407,7 @@ body.morning .phone{background:linear-gradient(180deg,#3a3260,#1E1A2E 45%)}body.
 <div class="sign" id="shopBox"><div class="box"><img src="img/any_19.png" style="width:90px"><q style="font-size:16px">Any 的小房间</q><small>用金币 🪙 换帽子和背景 · 你有 <b id="coinN" style="color:var(--y)">0</b> 🪙</small>
   <h2 style="margin:12px 0 6px">帽子</h2><div class="shop" id="shopHat"></div><h2 style="margin:12px 0 6px">背景</h2><div class="shop" id="shopBg"></div>
   <button class="cta" style="margin-top:14px" onclick="$('shopBox').classList.remove('on')">好了</button></div></div>
-<div class="xm" id="xmas"><div class="box"><div class="xmh">🎄 圣诞快乐 🎄</div><img src="img/any_19.png" style="width:120px;margin:auto"><small style="color:#cfc6ee">一封来自哥哥的信</small>
+<div class="xm" id="xmas"><div class="box" id="xmIntro"><div class="xmh">🎄 圣诞快乐 🎄</div><img src="img/any_05.png" style="width:120px;margin:auto"><div class="xmt" id="xmI" style="text-align:center;max-height:none"></div><button class="cta" onclick="xmOpen()">💌 打开哥哥的信</button></div><div class="box" id="xmLetter" style="display:none"><div class="xmh">🎄 圣诞快乐 🎄</div><img src="img/any_19.png" style="width:120px;margin:auto"><small style="color:#cfc6ee">一封来自哥哥的信</small>
  <div class="xmt" id="xmT"></div><button class="cta ghost" id="xmPlay" onclick="xmPlay()">▶ 听哥哥说</button><div class="xmbar"><i id="xmBar"></i></div>
  <button class="cta" id="xmOk" disabled onclick="xmDone()">请先听完、读完 🎧</button></div></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
@@ -895,14 +895,15 @@ function yrNext(){clearTimeout(yrT);yrI++;if(yrI>=yrList.length){$('yr').classLi
  $('yrP').innerHTML=yrList.map((x,i)=>`<i class="${i<=yrI?'on':''}"></i>`).join('');$('yrS').innerHTML=`<div class="sl" key="${yrI}"><small>${s[1]}</small><img src="img/${s[0]}.png">${s[2]}</div>`;
  sfx(yrI===yrList.length-1?'fanfare':'sparkle');if(yrI===yrList.length-1)confetti(60);yrT=setTimeout(yrNext,3800)}
 // 圣诞节（12/25）哥哥的信：一打开就强制弹出，听完语音、读到最后才能关
-const XMAS={date:'12-25',text:'（哥哥的话放在这里）',audio:'audio/xmas.mp3'};
+const XMAS={date:'12-25',intro:'阿妹，这一笔，哥自己来记。\n圣诞快乐。我在小本里藏了一封信，想亲口读给你听。',text:'（哥哥的话放在这里）',audio:'audio/xmas.mp3'};
 let xmA,xmHeard=false,xmRead=false;
 function xmCheck(){$('xmOk').disabled=!(xmHeard&&xmRead);$('xmOk').textContent=xmHeard&&xmRead?'我收到了 💝':!xmHeard?'请先听完哥哥的话 🎧':'请读到最后 📜'}
 function xmasLetter(force){const t=ymd(new Date());if(!force&&XMAS.text.startsWith('（'))return;if(!force&&(t.slice(5)!==XMAS.date||LS.zoxXmas===t))return;
- $('xmT').textContent=XMAS.text;$('xmas').classList.add('on');BGM.pause();
+ $('xmI').textContent=XMAS.intro;$('xmIntro').style.display='';$('xmLetter').style.display='none';$('xmT').textContent=XMAS.text;$('xmas').classList.add('on');sfx('sparkle');BGM.pause();
  xmA=new Audio(XMAS.audio);xmA.onerror=()=>{xmHeard=true;$('xmPlay').style.display='none';xmCheck()};
  xmA.ontimeupdate=()=>{$('xmBar').style.width=(xmA.currentTime/(xmA.duration||1)*100)+'%'};xmA.onended=()=>{xmHeard=true;$('xmPlay').textContent='↻ 再听一次';xmCheck()};
  const T=$('xmT');const rd=()=>{if(T.scrollTop+T.clientHeight>=T.scrollHeight-8){xmRead=true;xmCheck()}};T.onscroll=rd;setTimeout(rd,300);xmCheck()}
+function xmOpen(){$('xmIntro').style.display='none';$('xmLetter').style.display='';sfx('flip');confetti(30);setTimeout(()=>{const T=$('xmT');if(T.scrollTop+T.clientHeight>=T.scrollHeight-8){xmRead=true;xmCheck()}},300);xmPlay()}
 function xmPlay(){if(!xmA)return;xmA.currentTime=0;xmA.play().catch(()=>{});$('xmPlay').textContent='🔊 播放中…'}
 function xmDone(){if(!(xmHeard&&xmRead))return;LS.zoxXmas=ymd(new Date());xmA&&xmA.pause();$('xmas').classList.remove('on');coinRain(40,'❄');celebrate('any_19','圣诞快乐！🎄');if(musicOn)BGM.play().catch(()=>{})}
 
