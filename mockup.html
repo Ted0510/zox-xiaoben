@@ -308,7 +308,7 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
 </div>
 
 <script>
-const LS=(()=>{try{LS.setItem('_t','1');return localStorage}catch(e){return {}}})();
+const LS=(()=>{try{localStorage.setItem('_t','1');return localStorage}catch(e){return {}}})();
 const $=id=>document.getElementById(id);
 // 音效：用浏览器自己合成，不用另外下载音效档
 let AC,sfxOn=LS.zoxSfx!=='0',musicOn=LS.zoxMusic==='1';
