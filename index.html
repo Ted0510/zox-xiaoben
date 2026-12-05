@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#1E1A2E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -147,6 +147,20 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .flow .fh{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}.flow .fh img{width:38px;height:38px;border-radius:12px;object-fit:cover}.flow .fh b{flex:1}.flow .fh em{font-style:normal;font-weight:800}
 .flow .fr{display:none;padding:0 0 8px 48px}.flow .on+.fr{display:block}.flow .fr div{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed #ffffff14;color:var(--mute)}.flow .fr div span:last-child{color:var(--ink);font-weight:700}
 .flow .fbar{height:5px;border-radius:5px;background:#ffffff10;margin-top:4px;overflow:hidden}.flow .fbar i{display:block;height:100%}
+
+/* 手机优化 */
+html,body{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text;font-size:16px!important}
+.phone{min-height:100dvh}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+.icon-btn{width:42px;height:42px}
+#add{max-height:92dvh;padding-bottom:calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.keys button{min-height:52px}
+.sign .box{max-width:calc(100vw - 32px);max-height:88dvh;overflow:auto}
+.fh,.row,.pill,.chk{min-height:40px}
+@media (max-width:360px){.screen{padding:0 14px}.amt{font-size:28px}.room .who img{width:80px}.acc .kid{width:70px}}
+@media (display-mode:standalone){body{background:var(--bg)}}
 </style>
 </head>
 <body>
