@@ -205,6 +205,48 @@ nav .add:after{display:none}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px;border-radius:10px}
 .pet .pimg img{filter:drop-shadow(0 8px 10px #0006)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== 更多玩法 ===== */
+/* A 存钱罐长大 */
+.jar .pic{position:relative;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.jar .pic .stg{position:absolute;left:-4px;bottom:-4px;font-size:22px;filter:drop-shadow(0 2px 4px #0008)}
+.jar.s1 .pic{transform:scale(.86)}.jar.s2 .pic{transform:scale(1)}.jar.s3 .pic{transform:scale(1.1)}.jar.s4 .pic{transform:scale(1.15)}.jar.s4 .pic img{filter:drop-shadow(0 0 12px #FFC93C)}
+.coin{position:fixed;top:-40px;z-index:60;font-size:26px;pointer-events:none;animation:coinfall var(--t) cubic-bezier(.4,.1,.7,1) forwards}@keyframes coinfall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+/* B 房间：帽子与背景 */
+.hat{position:absolute;left:50%;top:-14px;transform:translateX(-50%) rotate(-8deg);font-size:30px;pointer-events:none;filter:drop-shadow(0 2px 3px #0007)}
+.peek .hat{top:-12px;font-size:26px}
+.pet.bg-beach{background:linear-gradient(160deg,#2b6c8f,#e6b86a)!important}.pet.bg-star{background:radial-gradient(circle at 70% 20%,#5b3fa0,#16122a)!important}.pet.bg-sakura{background:linear-gradient(160deg,#8a3a6b,#f4a7c3)!important}.pet.bg-forest{background:linear-gradient(160deg,#1f5a3a,#7ec38f)!important}
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.shop div{border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14;text-align:center;padding:8px 2px;font-size:12px;cursor:pointer}.shop div b{display:block;font-size:26px}.shop .own{border-color:var(--y)}.shop .wear{background:#ffc93c26}
+/* C 心情 */
+.pet.angry .pimg img{animation:angry .4s 3}.pet.happy .pimg img{animation:spin3 1s}@keyframes angry{25%{transform:translateX(-5px) rotate(-4deg)}75%{transform:translateX(5px) rotate(4deg)}}@keyframes spin3{to{transform:rotate(360deg)}}
+/* J 金额反应 */
+.react{position:fixed;left:50%;top:38%;z-index:55;font-size:90px;pointer-events:none;animation:react 1.4s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes react{0%{transform:translate(-50%,-50%) scale(0)}25%{transform:translate(-50%,-50%) scale(1.2)}70%{transform:translate(-50%,-60%) scale(1)}100%{transform:translate(-50%,-90%) scale(.8);opacity:0}}
+/* D 刮刮乐 */
+.scr{position:relative;width:260px;height:150px;margin:10px auto;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#FFC93C,#FF8A3D);display:grid;place-items:center;text-align:center;color:#1E1A2E;font-weight:800}
+.scr img{width:70px;margin:auto}.scr canvas{position:absolute;inset:0;touch-action:none;cursor:pointer}
+/* E 三家比赛 */
+.race .ln{display:flex;align-items:center;gap:8px;margin:7px 0}.race .ln img{width:34px}.race .ln .bar{flex:1;margin:0}.race .ln b{width:34px;text-align:right;font-family:Fredoka,sans-serif}.race .lead{animation:beat 1.4s infinite}
+/* F 摇一摇 */
+.phys{position:fixed;z-index:58;width:70px;pointer-events:none;will-change:transform}
+/* G 节日 */
+.snow{position:fixed;top:-20px;z-index:4;color:#fff;pointer-events:none;animation:snowf var(--t) linear infinite;opacity:.8}@keyframes snowf{to{transform:translate(var(--dx),110vh)}}
+.fest{font-size:13px;font-weight:800;text-align:center;padding:8px;border-radius:14px;margin-top:10px;background:linear-gradient(90deg,#c62a47,#2e8b57);color:#fff}
+.fest.cny{background:linear-gradient(90deg,#d4202a,#f5b400)}.fest.bday{background:linear-gradient(90deg,#A98BFF,#FF6F9C)}
+/* H 日夜 */
+body.morning .phone{background:linear-gradient(180deg,#3a3260,#1E1A2E 45%)}body.night .stars{opacity:1;filter:brightness(1.6)}body.late .stars{opacity:1;filter:brightness(2)}
+/* I 长按转盘 */
+.wheel{position:fixed;inset:0;z-index:20;display:none;background:#000a}.wheel.on{display:block}
+.wheel .wi{position:fixed;width:74px;height:74px;border-radius:50%;background:var(--card);border:2px solid #ffffff22;display:grid;place-items:center;font-size:12px;font-weight:800;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.wheel.on .wi{transform:translate(-50%,-50%) scale(1);opacity:1}.wheel .wi img{width:40px;height:40px;border-radius:50%;object-fit:cover}.wheel .wi.hot{background:var(--y);color:#1E1A2E;transform:translate(-50%,-50%) scale(1.15)}
+/* L 年度回顾 */
+.yr{position:fixed;inset:0;z-index:70;display:none;background:radial-gradient(circle at 50% 30%,#4b3a85,#120f1c);color:#fff;text-align:center}.yr.on{display:grid;place-items:center}
+.yr .sl{padding:30px;animation:slin .6s cubic-bezier(.3,1.4,.5,1)}.yr .sl img{width:180px;margin:10px auto}.yr .sl small{display:block;color:#cfc6ee;font-size:15px}.yr .sl big{display:block;font-family:Fredoka,sans-serif;font-size:46px;font-weight:700;color:var(--y);margin:8px 0}
+.yr .prog{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:4px}.yr .prog i{flex:1;height:3px;border-radius:3px;background:#ffffff33}.yr .prog i.on{background:#fff}
+@keyframes slin{from{opacity:0;transform:translateY(30px) scale(.9)}}
+.xm{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:radial-gradient(circle at 50% 20%,#7a1f35,#1a0f1c 70%)}.xm.on{display:grid}
+.xm .box{width:min(330px,calc(100vw - 32px));max-height:90dvh;overflow:auto;text-align:center;padding:20px;border-radius:28px;background:linear-gradient(160deg,#3a2f60,#2a2440);border:2px solid #FFC93C66;box-shadow:0 0 40px #ff4d6d55;animation:gpop .6s cubic-bezier(.3,1.5,.5,1)}
+.xmh{font-family:Fredoka,sans-serif;font-size:24px;font-weight:700;color:var(--y)}
+.xmt{white-space:pre-wrap;text-align:left;font-size:17px;line-height:1.8;margin:14px 0;padding:14px;border-radius:16px;background:#00000033;max-height:40dvh;overflow:auto;-webkit-user-select:text;user-select:text}
+.xmbar{height:6px;border-radius:6px;background:#ffffff18;margin:10px 0;overflow:hidden}.xmbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC93C,#FF6F9C);transition:width .3s}
+.xm .cta[disabled]{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -219,8 +261,9 @@ nav .add:after{display:none}
     <div class="pimg"><img id="petImg" src="img/any_04.png"><span class="mood" id="petMood"></span></div>
     <div class="pinfo"><div class="prow"><b id="petLv">Lv1</b><span class="fire" id="fire">🔥 0 天</span></div>
       <div class="xp"><i id="xpBar"></i></div><div class="sub" id="petSay"></div>
-      <div class="pbtns"><button class="pill gacha" id="gachaBtn" onclick="event.stopPropagation();gacha()">🎰 扭蛋 ×0</button><button class="pill" onclick="event.stopPropagation();go('fam')">贴纸 <span id="stkN">0</span></button></div></div>
+      <div class="pbtns"><button class="pill gacha" id="gachaBtn" onclick="event.stopPropagation();gacha()">🎰 扭蛋 ×0</button><button class="pill" onclick="event.stopPropagation();go('fam')">贴纸 <span id="stkN">0</span></button><button class="pill" onclick="event.stopPropagation();openShop()">🏠 房间</button></div></div>
   </div>
+  <div class="fest" id="fest" style="display:none"></div>
   <div class="budget" id="budget">
     <div class="row1"><div><div class="lbl">本月日常 · 还能用</div><div class="left-amt" id="bLeft"></div></div><img class="kid float" id="bKid" data-k="any" src="img/any_04.png"></div>
     <div class="meter"><i id="bBar"></i><b id="bToday"></b></div>
@@ -232,6 +275,8 @@ nav .add:after{display:none}
   <div class="card tasks" id="tasks"></div>
   <h2>本周挑战 <span style="font-size:12px;color:var(--y)" id="medalN"></span></h2>
   <div class="card chal" id="chal"></div>
+  <h2>三家比赛 <span style="font-size:12px;color:var(--mute)">本月</span></h2>
+  <div class="card race" id="race"></div>
   <h2 id="accT">本月已花</h2>
   <div class="acc" id="acc">
     <div class="card"><img class="kid float" data-k="jewel" src="img/jewel_06.png"><span class="tag" style="background:#a98bff22;color:var(--p)">💳 信用卡</span>
@@ -302,6 +347,7 @@ nav .add:after{display:none}
   <div class="month"><button onclick="statM(-1)">‹</button><span id="statT"></span><button onclick="statM(1)">›</button></div>
   <div id="statBody"></div>
   <button class="cta" onclick="reportCard()">⭐ 生成这个月的成绩单</button>
+  <button class="cta" style="margin-top:8px;background:linear-gradient(90deg,#A98BFF,#FF6F9C)" onclick="yearReview()">🎬 看今年的年度回顾</button>
   <button class="cta ghost" onclick="exportCSV()">导出 Excel</button>
 </section>
 
@@ -329,6 +375,8 @@ nav .add:after{display:none}
     <div class="row"><div class="av" style="background:#a98bff22"><img src="img/jewel_17.png"></div><div class="t">信用卡分类<span>打油、买菜、购物、吃饭 · 可新增</span></div><div class="m">›</div></div>
     <div class="row" onclick="editGoal()"><div class="av" style="background:#ff8a3d22"><img src="img/any_17.png"></div><div class="t">每月目标<span id="goalTxt"></span></div><div class="m">✏️</div></div>
     <div class="row"><div class="av" style="background:#ffc93c22"><img src="img/lumi_17.png"></div><div class="t">存钱罐固定金额<span>人寿 150 · 车 100 · 家 120 · 追星 80</span></div><div class="m">›</div></div>
+    <div class="row" onclick="enableShake()"><div class="av" style="background:#7ee0c322"><img src="img/lumA_05.png"></div><div class="t">摇一摇<span id="shakeTxt">点这里打开 · 摇手机小孩会掉下来</span></div><div class="m">📳</div></div>
+    <div class="row" onclick="setBday()"><div class="av" style="background:#ff6f9c22"><img src="img/any_19.png"></div><div class="t">我的生日<span id="bdayTxt">设了生日，那天有惊喜</span></div><div class="m">🎂</div></div>
     <div class="row" onclick="setRemind()"><div class="av" style="background:#ffffff10"><img src="img/anyB_20.png"></div><div class="t">晚上 9 点提醒记账<span id="remTxt"></span></div><div class="m">🚪</div></div>
     <div class="row" onclick="askPin()"><div class="av" style="background:#ffffff10"><img src="img/jewA_06.png"></div><div class="t">Google 表格同步<span id="syncTxt"></span></div><div class="m">🔑</div></div>
   </div>
@@ -351,6 +399,16 @@ nav .add:after{display:none}
 <div class="gbox" id="gbox" onclick="if(this.classList.contains('open'))this.classList.remove('on')"><div><div class="ball"></div><div class="res"><img id="gImg"><b id="gT"></b><small id="gS" style="color:var(--mute)"></small><p style="color:var(--mute);font-size:12px">点一下继续</p></div></div></div>
 <div class="ptr" id="ptr"><img src="img/any_04.png"><span id="ptrT">往下拉刷新</span></div>
 <div class="peek" id="peek" onclick="peekTap()"><span class="pb" id="peekB"></span><img id="peekImg" src="img/any_04.png"></div>
+<div class="sign" id="scratch"><div class="box"><img src="img/any_05.png" style="width:90px"><q style="font-size:16px">今日刮刮乐 🎫</q><small>用手指刮开银色的部分</small>
+  <div class="scr"><div id="scrPrize"></div><canvas id="scrC" width="260" height="150"></canvas></div><button class="cta" id="scrOk" style="display:none" onclick="$('scratch').classList.remove('on')">收下 ✨</button></div></div>
+<div class="wheel" id="wheel"></div>
+<div class="yr" id="yr" onclick="yrNext()"><div class="prog" id="yrP"></div><div id="yrS"></div></div>
+<div class="sign" id="shopBox"><div class="box"><img src="img/any_19.png" style="width:90px"><q style="font-size:16px">Any 的小房间</q><small>用金币 🪙 换帽子和背景 · 你有 <b id="coinN" style="color:var(--y)">0</b> 🪙</small>
+  <h2 style="margin:12px 0 6px">帽子</h2><div class="shop" id="shopHat"></div><h2 style="margin:12px 0 6px">背景</h2><div class="shop" id="shopBg"></div>
+  <button class="cta" style="margin-top:14px" onclick="$('shopBox').classList.remove('on')">好了</button></div></div>
+<div class="xm" id="xmas"><div class="box"><div class="xmh">🎄 圣诞快乐 🎄</div><img src="img/any_19.png" style="width:120px;margin:auto"><small style="color:#cfc6ee">一封来自哥哥的信</small>
+ <div class="xmt" id="xmT"></div><button class="cta ghost" id="xmPlay" onclick="xmPlay()">▶ 听哥哥说</button><div class="xmbar"><i id="xmBar"></i></div>
+ <button class="cta" id="xmOk" disabled onclick="xmDone()">请先听完、读完 🎧</button></div></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
 </div>
 
@@ -386,7 +444,7 @@ document.addEventListener('pointerdown',()=>{if(musicOn&&BGM.paused)BGM.play().c
 document.addEventListener('visibilitychange',()=>{document.hidden?BGM.pause():musicOn&&BGM.play().catch(()=>{})});
 const NAME={any:'Any',anyA:'Any 家·短发',anyB:'Any 家·长发',jewel:'Jewel',jewA:'Jewel 家·猫耳',jewB:'Jewel 家·金发',lumi:'Lumi',lumA:'Lumi 家·墨镜',lumB:'Lumi 家·花朵'};
 const IDS=Object.keys(NAME), rnd=a=>a[Math.floor(Math.random()*a.length)];
-const g=Math.random()<.65?'any':rnd(IDS);$('greet').innerHTML=`<img class="kid" data-k="${g}" src="img/${g}_01.png">${NAME[g]}：嗨～今天也要好好记账哦`;
+const g=(()=>{const c=JSON.parse(LS.zoxG||'{}').champ;const r=Math.random();return r<.55?'any':r<.8&&c?c:rnd(IDS)})();$('greet').innerHTML=`<img class="kid" data-k="${g}" src="img/${g}_01.png">${NAME[g]}：嗨～今天也要好好记账哦`;
 
 // 2 点小孩：跳一下 + 换表情 + 冒爱心
 document.addEventListener('click',e=>{const k=e.target.closest('.kid');if(!k)return;tapKid(k,e)});
@@ -507,7 +565,7 @@ function save(){const v=+amt;if(!(v>0)){sfx('boing');return}
  navigator.vibrate&&navigator.vibrate(30);sfx('ding');
  const cat=mode?document.querySelector('.cat.on').textContent.trim():'',note=mode?'':$('noteIn').value.trim();
  const r={date:recDate,account:mode?'信用卡':'日常',category:cat,amount:v,note,id:uid(),void:false};
- D.records.push(r);persist();queue({action:'add',rows:[r]});G.tickets+=1;G.xp+=10;saveG();
+ D.records.push(r);persist();queue({action:'add',rows:[r]});G.tickets+=1;G.xp+=10;addCoins(5);saveG();setTimeout(()=>{reactAmt(v);happySpin()},400);maybeScratch();
  closeAdd();amt='0';A.textContent='0';$('noteIn').value='';renderAll();if(!mode&&$('home').classList.contains('on'))setTimeout(()=>flyCoin('budget'),150);setTimeout(()=>peekSay(B.budget&&B.spent>B.budget?'any_14':'any_19',B.budget&&B.spent>B.budget?'超支了…明天省一点 🥺':'记好了！你好棒 👏'),2200);
  if(!mode&&B.budget&&B.spent>B.budget)navigator.vibrate&&navigator.vibrate([60,40,60]);
  setTimeout(()=>pop(mode?scene:'any_04',(mode?'记好了 RM'+v+'！':'日常记好了 RM'+v+'！')+' +10 经验 · 扭蛋 +1 🎰'),250)}
@@ -530,7 +588,7 @@ function renderJars(){const act=D.jars.filter(j=>j.status!=='已完成'),done=D.
 const J=id=>D.jars.find(j=>j.id===id);
 function move(id,v,action,reason){const j=J(id),m={date:ymd(new Date()),jarId:id,jarName:j.name,amount:v,action,reason:reason||'',id:uid()};
  D.jarMoves.push(m);persist();queue({action:'jarMove',rows:[m]});renderAll()}
-function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');addXP(15);
+function dep(id,v){if(!(v>0))return depAsk(id);const j=J(id),g=+j.goal||0,before=jarSaved(j);move(id,v,'存入');sfx('coin');addXP(15);addCoins(10);reactAmt(v,true);
  if(g&&before<g&&jarSaved(j)>=g)setTimeout(()=>celebrate(jarLook(j).who+'_19',j.name+' 存满了！'),300);else pop(jarLook(j).who+'_04',j.name+' 存入 RM'+rm0(v)+'！')}
 async function depAsk(id){const j=J(id),v=await ui(jarLook(j).who+'_04','存进「'+j.name+'」',[{l:'存入多少 (RM)',t:'num',ph:'例：200',chips:[50,100,200,500],need:1}]);if(v)dep(id,+v[0])}
 async function withdraw(id){const j=J(id),v=await ui(jarLook(j).who+'_18','从「'+j.name+'」取出',[{l:'取出多少 (RM)',t:'num',ph:'例：1200',need:1},{l:'取出原因',ph:'例：付车保险',chips:['付保险','急用','换罐'],need:1}]);if(!v)return;move(id,-v[0],'取出',v[1]);pop(jarLook(j).who+'_18','取出 RM'+rm0(v[0]))}
@@ -628,7 +686,7 @@ function renderTasks(){const ts=tasksNow(),all=ts.every(x=>x[1]),got=G.tdone===y
  $('taskN').textContent=ts.filter(x=>x[1]).length+' / 3';
  $('tasks').innerHTML=ts.map(x=>`<div class="t1 ${x[1]?'ok':''}"><div class="ck">${x[1]?'✓':''}</div><span>${x[0]}</span></div>`).join('')+
  `<button class="chest ${all&&!got?'ready':''}" onclick="openChest()">${got?'✅ 今天的宝箱开过了':all?'🎁 开宝箱！':'🎁 3 个都完成就能开宝箱'}</button>`}
-function openChest(){const ts=tasksNow();if(!ts.every(x=>x[1])||G.tdone===ymd(new Date()))return sfx('boing');G.tdone=ymd(new Date());G.tickets+=2;saveG();addXP(40);
+function openChest(){const ts=tasksNow();if(!ts.every(x=>x[1])||G.tdone===ymd(new Date()))return sfx('boing');G.tdone=ymd(new Date());G.tickets+=2;addCoins(20);saveG();addXP(40);
  celebrate('lumi_19','宝箱打开！+40 经验 · 扭蛋 ×2 🎰')}
 // D 扭蛋
 function gacha(){if(G.tickets<1){pop('jewel_15','没有扭蛋了～去记一笔就有！');return sfx('boing')}G.tickets--;saveG();
@@ -726,7 +784,128 @@ const PEEK={home:['any_04','今天也一起记账吧！'],jars:['any_05','存钱
 let peekT;function peekSay(img,t,ms=2600){const p=$('peek');$('peekImg').src='img/'+img+'.png';$('peekB').textContent=t;p.classList.remove('hide');p.classList.add('say');clearTimeout(peekT);peekT=setTimeout(()=>p.classList.remove('say'),ms)}
 function peekTap(){const el=$('peekImg');el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');sfx('tap');navigator.vibrate&&navigator.vibrate(10);
  const L=smartLines().flat().concat(['点 ＋ 记一笔吧！','我一直都在这里陪你 ✨','连续记账，我就会升级哦']);peekSay(rnd(['any_05','any_04','any_06','any_19']),rnd(L))}
-function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();checkFire();renderGame();renderStk();renderRemind();checkRemind();if($('salView').style.display==='block'){loadSal();renderSal()}}
+// ===== 更多玩法：A 罐子长大 B 小房间 C 心情 D 刮刮乐 E 三家比赛 F 摇一摇 G 节日 H 日夜 I 长按转盘 J 金额反应 K 叫声 L 年度回顾 =====
+G.coins=G.coins||0;G.own=G.own||[];G.hat=G.hat||'';G.bg=G.bg||'';G.scr=G.scr||'';G.jarSt=G.jarSt||{};
+function coinRain(n=40,ch='🪙'){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.textContent=ch;c.style.left=Math.random()*100+'vw';
+ c.style.setProperty('--t',(1.4+Math.random()*1.4)+'s');c.style.setProperty('--dx',(Math.random()*80-40)+'px');c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function addCoins(n){G.coins+=n;saveG()}
+// A 存钱罐阶段
+function jarStage(j){const g=+j.goal||0,s=jarSaved(j);if(!g)return 1;const p=s/g;return p>=1?4:p>=.66?3:p>=.33?2:1}
+const STG=['','🐷','🐖','🐗','💰'];
+function decorateJars(){document.querySelectorAll('#jarList .jar').forEach((el,i)=>{const j=D.jars.filter(j=>j.status!=='已完成')[i];if(!j)return;const st=jarStage(j);
+ el.classList.add('s'+st);const pic=el.querySelector('.pic');if(pic&&!pic.querySelector('.stg'))pic.insertAdjacentHTML('beforeend',`<span class="stg">${STG[st]}</span>`);
+ const old=G.jarSt[j.id]||st;if(st>old){setTimeout(()=>{if(st===4){coinRain(60);sfx('fanfare')}else{pop(jarLook(j).who+'_19',j.name+' 长大了！'+STG[st]);coinRain(15)}},400)}G.jarSt[j.id]=st});saveG()}
+// B 小房间
+const HATS=[['🎀','蝴蝶结',20],['🧢','棒球帽',30],['🎩','绅士帽',50],['🎅','圣诞帽',60],['👑','皇冠',120],['🌸','樱花',40],['🐰','兔耳',80],['🎓','学士帽',100]];
+const BGS=[['','默认',0],['bg-star','星空',40],['bg-beach','海边',60],['bg-sakura','樱花',60],['bg-forest','森林',60]];
+function hatHTML(){const h=G.hat||(festival()==='xmas'?'🎅':'');return h?`<span class="hat">${h}</span>`:''}
+function applyLook(){document.querySelectorAll('.pimg .hat,.peek .hat').forEach(h=>h.remove());const h=hatHTML();if(h){$('pet').querySelector('.pimg').insertAdjacentHTML('beforeend',h);$('peek').insertAdjacentHTML('beforeend',h)}
+ BGS.forEach(b=>b[0]&&$('pet').classList.remove(b[0]));if(G.bg)$('pet').classList.add(G.bg)}
+function openShop(){$('coinN').textContent=G.coins;const it=(list,key)=>list.map(x=>{const own=!x[2]||G.own.includes(x[0]),wear=G[key]===x[0];
+ return `<div class="${own?'own':''} ${wear?'wear':''}" onclick="buy('${key}','${x[0]}',${x[2]})"><b>${key==='bg'?(x[0]?'🖼':'⬛'):x[0]}</b>${x[1]}<br><small style="color:var(--mute)">${wear?'穿着中':own?'已拥有':x[2]+' 🪙'}</small></div>`}).join('');
+ $('shopHat').innerHTML=it(HATS,'hat');$('shopBg').innerHTML=it(BGS,'bg');$('shopBox').classList.add('on');sfx('sparkle')}
+function buy(key,id,cost){const own=!cost||G.own.includes(id);if(!own){if(G.coins<cost){sfx('boing');pop('any_15','金币不够～多记几笔就有！');return}G.coins-=cost;G.own.push(id);coinRain(12);sfx('coin')}
+ G[key]=G[key]===id&&key==='hat'?'':id;saveG();applyLook();openShop()}
+// C 心情（在 renderGame 后加）
+function moodFx(){const idle=idleDays(),over=B.budget&&B.spent>B.budget;const p=$('pet');p.classList.toggle('angry',!!over&&idle<3);
+ if(idle>=7){$('petImg').src='img/any_14.png';$('petMood').textContent='🧳';$('petSay').textContent='一个星期没来了…我要打包离家出走了 😭 快记一笔留住我！'}
+ else if(over){$('petMood').textContent='😤';$('petSay').textContent='这个月超支了！我在生气鼓腮帮子 😤'}}
+function happySpin(){const p=$('pet');p.classList.remove('happy');void p.offsetWidth;p.classList.add('happy')}
+// J 金额反应
+function reactAmt(v,dep){const e=dep?'🤑':v>=500?'😱':v>=200?'😳':v>=50?'🙂':'👍',img=dep?'lumi_19':v>=500?'any_15':v>=200?'any_07':'any_05';
+ const d=document.createElement('div');d.className='react';d.textContent=e;document.body.appendChild(d);setTimeout(()=>d.remove(),1500);
+ setTimeout(()=>peekSay(img,dep?'存钱了！眼睛变成 $$ 了 🤑':v>=500?'哇！RM'+rm0(v)+'！下巴都掉了 😱':v>=200?'有点多哦… 😳':v>=50?'嗯嗯，记好了':'小钱也记，好棒 👍'),600);kidVoice(dep?'lumi':'any')}
+// K 小孩叫声
+const VOICE={any:660,anyA:740,anyB:590,jewel:520,jewA:600,jewB:480,lumi:880,lumA:800,lumB:940};
+function kidVoice(id){if(!sfxOn)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const f=VOICE[id]||700;
+ try{tone(f,0,.09,'triangle',.14);tone(f*1.25,.08,.1,'triangle',.12);tone(f*1.5,.17,.14,'sine',.1)}catch(e){}}
+const _tapKid=tapKid;tapKid=function(el,e){_tapKid(el,e);kidVoice((el.dataset.k||'any').replace(/_.*/,''))};
+// D 刮刮乐（每天第一笔后）
+function maybeScratch(){const t=ymd(new Date());if(G.scr===t)return;G.scr=t;saveG();setTimeout(openScratch,2600)}
+function openScratch(){const r=Math.random(),prize=r<.05?['any_19','✨ 稀有！金色 Any ✨ +100 🪙',()=>{addCoins(100);G.tickets+=3}]:r<.35?['lumi_04','扭蛋 ×2 🎰',()=>{G.tickets+=2}]:r<.7?['any_05','+30 金币 🪙',()=>addCoins(30)]:['jewel_05','+30 经验',()=>{G.xp+=30}];
+ $('scrPrize').innerHTML=`<img src="img/${prize[0]}.png" ${r<.05?'style="filter:sepia(1) saturate(4) hue-rotate(-10deg) drop-shadow(0 0 8px gold)"':''}>${prize[1]}`;$('scrOk').style.display='none';
+ const c=$('scrC'),x=c.getContext('2d');x.globalCompositeOperation='source-over';const g=x.createLinearGradient(0,0,260,150);g.addColorStop(0,'#b9b4c9');g.addColorStop(.5,'#e8e4f3');g.addColorStop(1,'#9d97b3');
+ x.fillStyle=g;x.fillRect(0,0,260,150);x.fillStyle='#6d6688';x.font='bold 20px sans-serif';x.textAlign='center';x.fillText('刮我 👆',130,82);$('scratch').classList.add('on');
+ let done=false,n=0;const scr=e=>{if(done)return;const b=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p.clientX-b.left,p.clientY-b.top,18,0,7);x.fill();
+  if(++n%8===0){sfx('key');const d=x.getImageData(0,0,260,150).data;let clr=0;for(let i=3;i<d.length;i+=64)if(!d[i])clr++;if(clr/(d.length/64)>.5){done=true;x.clearRect(0,0,260,150);prize[2]();saveG();renderGame();$('scrOk').style.display='block';confetti(40);sfx('fanfare')}}};
+ c.onpointerdown=e=>{c.onpointermove=scr;scr(e)};c.onpointerup=c.onpointerleave=()=>c.onpointermove=null;c.ontouchmove=e=>{e.preventDefault();scr(e)}}
+// E 三家比赛（每月）
+function raceScores(){const ym=ymd(new Date()).slice(0,7),d=live().filter(r=>r.date.startsWith(ym));
+ const any=new Set(d.filter(isD).map(r=>r.date)).size*10+(B.budget&&B.spent<=B.budget?30:0);
+ const cg=goal(GK_C),cm=d.filter(isC).reduce((a,r)=>a+(+r.amount),0);const jew=d.filter(isC).length*6+(cg&&cm<=cg?30:0);
+ const lumi=D.jarMoves.filter(m=>String(m.date).startsWith(ym)&&+m.amount>0).length*12;return[['Any 家','any',any,'var(--o)'],['Jewel 家','jewel',jew,'var(--p)'],['Lumi 家','lumi',lumi,'var(--y)']]}
+function renderRace(){const s=raceScores(),mx=Math.max(1,...s.map(x=>x[2])),lead=s.slice().sort((a,b)=>b[2]-a[2])[0];
+ $('race').innerHTML=s.map(x=>`<div class="ln ${x===lead&&x[2]>0?'lead':''}"><img src="img/${x[1]}_${x===lead&&x[2]>0?'19':'01'}.png"><div class="bar"><i style="width:${x[2]/mx*100}%;background:${x[3]}"></i></div><b>${x[2]}</b></div>`).join('')+
+ `<div class="sub">${lead[2]>0?'👑 本月领先：'+lead[0]+'！月底赢的一家当下个月首页主角':'记日常帮 Any 家、刷卡守住目标帮 Jewel 家、存钱帮 Lumi 家'}</div>`;
+ const lm=ymd(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)).slice(0,7);if(G.champM!==lm&&new Date().getDate()<=7&&lead[2]>=0){/* 上月冠军沿用本月领先计算较复杂：以本月领先作为主角 */}
+ G.champ=lead[2]>0?lead[1]:'any';saveG()}
+// F 摇一摇：小孩掉下来互相弹跳
+let physOn=false;function shakeKids(){if(physOn)return;physOn=true;const W=innerWidth,H=innerHeight,ks=[];sfx('woosh');navigator.vibrate&&navigator.vibrate([30,30,30]);
+ IDS.slice().sort(()=>Math.random()-.5).slice(0,7).forEach((k,i)=>{const im=document.createElement('img');im.className='phys';im.src=`img/${k}_${rnd(['04','05','19','02'])}.png`;document.body.appendChild(im);
+  ks.push({im,x:Math.random()*(W-70),y:-80-i*60,vx:Math.random()*6-3,vy:0,r:0,vr:Math.random()*10-5})});
+ let t=0;const step=()=>{t++;ks.forEach(a=>{a.vy+=.6;a.x+=a.vx;a.y+=a.vy;a.r+=a.vr;if(a.y>H-150){a.y=H-150;a.vy*=-.55;a.vx*=.9;a.vr*=.8;if(Math.abs(a.vy)>3)sfx('tap')}
+  if(a.x<0||a.x>W-70){a.vx*=-.8;a.x=Math.max(0,Math.min(W-70,a.x))}});
+  for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=ks[i],b=ks[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<60&&d>0){const nx=dx/d,ny=dy/d,p=(60-d)/2;a.x-=nx*p;a.y-=ny*p;b.x+=nx*p;b.y+=ny*p;const tv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(tv<0){a.vx+=tv*nx;a.vy+=tv*ny;b.vx-=tv*nx;b.vy-=tv*ny}}}
+  ks.forEach(a=>{a.im.style.transform=`translate(${a.x}px,${a.y}px) rotate(${a.r}deg)`;a.im.style.opacity=t>200?Math.max(0,1-(t-200)/40):1});
+  if(t<240)requestAnimationFrame(step);else{ks.forEach(a=>a.im.remove());physOn=false}};requestAnimationFrame(step)}
+let lastShake=0;function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);if(m>38&&Date.now()-lastShake>3000){lastShake=Date.now();shakeKids()}}
+async function enableShake(){try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){const p=await DeviceMotionEvent.requestPermission();if(p!=='granted')return pop('any_15','没有允许动作感应')}}catch(e){}
+ addEventListener('devicemotion',onMotion);LS.zoxShake='1';$('shakeTxt').textContent='已开 · 摇一摇手机试试！';shakeKids()}
+if(LS.zoxShake==='1'&&!(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission))addEventListener('devicemotion',onMotion);
+// G 节日
+function festival(){const d=new Date(),m=d.getMonth()+1,day=d.getDate(),md=m*100+day,bd=LS.zoxBday||'';
+ if(bd&&bd.slice(5)===ymd(d).slice(5))return 'bday';if(md>=1215&&md<=1231)return 'xmas';
+ const CNY={2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03'}[d.getFullYear()];if(CNY){const c=new Date(d.getFullYear()+'-'+CNY+'T00:00:00'),diff=(d-c)/864e5;if(diff>=-10&&diff<=15)return 'cny'}return ''}
+function applyFestival(){const f=festival(),el=$('fest');document.querySelectorAll('.snow').forEach(s=>s.remove());
+ if(f==='xmas'){for(let i=0;i<26;i++){const s=document.createElement('div');s.className='snow';s.textContent=rnd(['❄','❅','•']);s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*12)+'px';
+  s.style.setProperty('--t',(6+Math.random()*8)+'s');s.style.setProperty('--dx',(Math.random()*60-30)+'px');s.style.animationDelay=-Math.random()*10+'s';document.body.appendChild(s)}}
+ el.className='fest '+f;el.style.display=f?'block':'none';el.textContent=f==='xmas'?'🎄 圣诞快乐！Any 戴上圣诞帽陪你记账 🎅':f==='cny'?'🧧 新年快乐！恭喜发财，存钱罐红包满满 🧨':f==='bday'?'🎂 生日快乐！今天是你的大日子 🎉':'';
+ if(f==='cny'&&LS.zoxFest!==ymd(new Date())){LS.zoxFest=ymd(new Date());setTimeout(()=>{coinRain(40,'🧧');celebrate('any_19','新年快乐！恭喜发财 🧧')},3200)}
+ if(f==='bday'&&LS.zoxFest!==ymd(new Date())){LS.zoxFest=ymd(new Date());setTimeout(()=>{coinRain(50,'🎈');celebrate('any_19','生日快乐！送你 200 🪙 🎂');addCoins(200)},3200)}}
+async function setBday(){const v=await ui('any_19','你的生日',[{l:'生日（年份随便选）',v:LS.zoxBday||'',t:'date',need:1}]);if(!v)return;LS.zoxBday=v[0];$('bdayTxt').textContent='已设 · '+v[0].slice(5).replace('-','/');applyFestival();pop('any_05','记住了！那天我会给你惊喜 🎁')}
+// H 日夜
+function applyDayNight(){const h=new Date().getHours();document.body.classList.remove('morning','night','late');document.body.classList.add(h>=6&&h<11?'morning':h>=23||h<5?'late':h>=19?'night':'day')}
+function lateTalk(){const h=new Date().getHours();if(h>=23||h<5)setTimeout(()=>peekSay('any_14','哈～啊 🥱 好晚了，记完账早点睡哦',4000),7000)}
+// I 长按＋转盘
+(()=>{const btn=document.querySelector('nav .add'),W=$('wheel');let t,open=false,hot=-1;const CATS=[['s_fuel','打油'],['s_veg','买菜'],['s_shop','购物'],['s_eat','吃饭'],['any_04','日常']];
+ const show=()=>{open=true;const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  W.innerHTML=CATS.map((c,i)=>{const a=Math.PI*(1.1+i*.2),x=cx+Math.cos(a)*120,y=cy+Math.sin(a)*120;return `<div class="wi" data-i="${i}" style="left:${x}px;top:${y}px;transition-delay:${i*40}ms"><img src="img/${c[0]}.png">${c[1]}</div>`}).join('');
+  W.style.display='block';requestAnimationFrame(()=>W.classList.add('on'));navigator.vibrate&&navigator.vibrate(25);sfx('sparkle')};
+ const hit=p=>{hot=-1;W.querySelectorAll('.wi').forEach((w,i)=>{const b=w.getBoundingClientRect(),inn=Math.hypot(p.clientX-b.left-37,p.clientY-b.top-37)<46;w.classList.toggle('hot',inn);if(inn)hot=i})};
+ const close=()=>{W.classList.remove('on');setTimeout(()=>{W.style.display=''},250);open=false};
+ btn.addEventListener('touchstart',e=>{t=setTimeout(show,380)},{passive:true});btn.addEventListener('mousedown',()=>{t=setTimeout(show,380)});
+ addEventListener('touchmove',e=>{if(open){hit(e.touches[0])}},{passive:true});addEventListener('mousemove',e=>{if(open)hit(e)});
+ const end=e=>{clearTimeout(t);if(!open)return;e.preventDefault&&e.preventDefault();const i=hot;close();if(i<0)return;openAdd();const segB=document.querySelectorAll('#add .seg button');
+  if(i===4)seg(segB[0],0);else{seg(segB[1],1);pick2(i)}navigator.vibrate&&navigator.vibrate(15)};
+ function pick2(i){const c=document.querySelectorAll('.cat')[i];c&&pick(c)}
+ btn.addEventListener('touchend',end);btn.addEventListener('mouseup',end);btn.addEventListener('click',e=>{if(W.classList.contains('on')||hot>=0){e.stopImmediatePropagation();e.preventDefault()}},true);
+ W.addEventListener('click',close)})();
+// L 年度回顾
+let yrI=0,yrList=[],yrT;
+function yearReview(){const y=String(new Date().getFullYear()),rs=live().filter(r=>r.date.startsWith(y)),tot=rs.reduce((a,r)=>a+(+r.amount),0);
+ const cat={};rs.filter(isC).forEach(r=>cat[r.category]=(cat[r.category]||0)+(+r.amount));const top=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];
+ const byDay={};rs.forEach(r=>byDay[r.date]=(byDay[r.date]||0)+(+r.amount));const big=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0];
+ const saved=D.jarMoves.filter(m=>String(m.date).startsWith(y)&&+m.amount>0).reduce((a,m)=>a+(+m.amount),0),days=Object.keys(byDay).length;
+ yrList=[['any_19',y+' 年，我们一起记账','你记了 <big>'+rs.length+' 笔</big>'],['any_05','今年一共花了','<big>RM'+rm0(tot)+'</big>平均每月 RM'+rm0(tot/(new Date().getMonth()+1))],
+  ['jewel_19','信用卡最常花在',top?'<big>'+top[0]+'</big>RM'+rm0(top[1]):'<big>—</big>'],['any_15','花最多的一天',big?'<big>'+big[0].slice(5).replace('-','/')+'</big>那天花了 RM'+rm0(big[1]):'<big>—</big>'],
+  ['lumi_19','存进存钱罐','<big>RM'+rm0(saved)+'</big>离梦想更近了 ⭐'],['anyB_19','你有 '+days+' 天打开小本记账','<big>Lv'+lvOf(G.xp)+'</big>贴纸 '+G.stk.length+' 张 · 勋章 '+G.medals.length+' 个'],['any_19','明年也一起加油！','<big>🎉</big>点一下关闭']];
+ yrI=-1;$('yr').classList.add('on');yrNext()}
+function yrNext(){clearTimeout(yrT);yrI++;if(yrI>=yrList.length){$('yr').classList.remove('on');return}const s=yrList[yrI];
+ $('yrP').innerHTML=yrList.map((x,i)=>`<i class="${i<=yrI?'on':''}"></i>`).join('');$('yrS').innerHTML=`<div class="sl" key="${yrI}"><small>${s[1]}</small><img src="img/${s[0]}.png">${s[2]}</div>`;
+ sfx(yrI===yrList.length-1?'fanfare':'sparkle');if(yrI===yrList.length-1)confetti(60);yrT=setTimeout(yrNext,3800)}
+// 圣诞节（12/25）哥哥的信：一打开就强制弹出，听完语音、读到最后才能关
+const XMAS={date:'12-25',text:'（哥哥的话放在这里）',audio:'audio/xmas.mp3'};
+let xmA,xmHeard=false,xmRead=false;
+function xmCheck(){$('xmOk').disabled=!(xmHeard&&xmRead);$('xmOk').textContent=xmHeard&&xmRead?'我收到了 💝':!xmHeard?'请先听完哥哥的话 🎧':'请读到最后 📜'}
+function xmasLetter(force){const t=ymd(new Date());if(!force&&XMAS.text.startsWith('（'))return;if(!force&&(t.slice(5)!==XMAS.date||LS.zoxXmas===t))return;
+ $('xmT').textContent=XMAS.text;$('xmas').classList.add('on');BGM.pause();
+ xmA=new Audio(XMAS.audio);xmA.onerror=()=>{xmHeard=true;$('xmPlay').style.display='none';xmCheck()};
+ xmA.ontimeupdate=()=>{$('xmBar').style.width=(xmA.currentTime/(xmA.duration||1)*100)+'%'};xmA.onended=()=>{xmHeard=true;$('xmPlay').textContent='↻ 再听一次';xmCheck()};
+ const T=$('xmT');const rd=()=>{if(T.scrollTop+T.clientHeight>=T.scrollHeight-8){xmRead=true;xmCheck()}};T.onscroll=rd;setTimeout(rd,300);xmCheck()}
+function xmPlay(){if(!xmA)return;xmA.currentTime=0;xmA.play().catch(()=>{});$('xmPlay').textContent='🔊 播放中…'}
+function xmDone(){if(!(xmHeard&&xmRead))return;LS.zoxXmas=ymd(new Date());xmA&&xmA.pause();$('xmas').classList.remove('on');coinRain(40,'❄');celebrate('any_19','圣诞快乐！🎄');if(musicOn)BGM.play().catch(()=>{})}
+
+function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();checkFire();renderGame();moodFx();applyLook();renderRace();decorateJars();renderStk();renderRemind();checkRemind();if($('salView').style.display==='block'){loadSal();renderSal()}}
 
 // 15 图鉴翻牌解锁
 const SC=[['s_fuel','打油',1],['s_veg','买菜',1],['s_shop','购物',1],['s_eat','吃饭',1],['s_car','车保险',1],['s_life','人寿保险',0],['s_home','家保险',0]];try{JSON.parse(LS.zoxSC||'[]').forEach((v,k)=>{if(v&&SC[k])SC[k][2]=1})}catch(e){}
@@ -761,7 +940,7 @@ function renderBudget(){if(!B.budget){$('budget').className='budget ok';$('bLeft
  $('bDay').textContent='RM'+perDay.toFixed(2);$('bTodaySpent').textContent='RM'+rm(B.today);$('bDays').textContent=days+' 天';
  $('bMsg').textContent=msg+(st!=='over'?ahead:'');$('bMsg').style.color=col;$('bKid').src='img/'+kid+'.png';
  $('bYear').textContent='RM'+B.year.toLocaleString();$('bAvg').textContent='RM'+Math.round(B.year/B.month).toLocaleString()}
-renderAll();syncNow(true);setInterval(checkRemind,60000);addEventListener('online',()=>{syncNow(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(true)});setInterval(()=>{if(OUT.length&&navigator.onLine!==false)flush()},30000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderAll();syncNow(true);applyFestival();applyDayNight();lateTalk();setTimeout(()=>xmasLetter(false),2800);if(LS.zoxShake==='1')$('shakeTxt').textContent='已开 · 摇一摇手机试试！';if(LS.zoxBday)$('bdayTxt').textContent='已设 · '+LS.zoxBday.slice(5).replace('-','/');setInterval(checkRemind,60000);addEventListener('online',()=>{syncNow(true)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(true)});setInterval(()=>{if(OUT.length&&navigator.onLine!==false)flush()},30000);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setTimeout(()=>peekSay('any_04',idleDays()>=2?'你终于来了！我好想你 🥺':'嗨～我是 Any，今天一起记账！',3500),2600);setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>showSign(false),500)},1000);
 </script>
 </body>
