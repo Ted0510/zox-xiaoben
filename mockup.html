@@ -139,6 +139,9 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .gbox{position:fixed;inset:0;z-index:30;background:#000c;display:none;place-items:center}.gbox.on{display:grid}.gbox .ball{width:150px;height:150px;border-radius:50%;background:linear-gradient(180deg,#FF6F9C 50%,#fff 50%);border:6px solid #1E1A2E;box-shadow:0 0 0 4px #fff3;animation:shake .5s 3;margin:auto}
 .gbox .res{text-align:center;display:none}.gbox.open .ball{display:none}.gbox.open .res{display:block;animation:gpop .5s cubic-bezier(.3,1.5,.5,1)}.gbox .res img{width:190px}.gbox .res b{display:block;font-size:18px;margin:6px 0}
 @keyframes gpop{from{transform:scale(.3);opacity:0}}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.flow .fh{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}.flow .fh img{width:38px;height:38px;border-radius:12px;object-fit:cover}.flow .fh b{flex:1}.flow .fh em{font-style:normal;font-weight:800}
+.flow .fr{display:none;padding:0 0 8px 48px}.flow .on+.fr{display:block}.flow .fr div{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed #ffffff14;color:var(--mute)}.flow .fr div span:last-child{color:var(--ink);font-weight:700}
+.flow .fbar{height:5px;border-radius:5px;background:#ffffff10;margin-top:4px;overflow:hidden}.flow .fbar i{display:block;height:100%}
 </style>
 </head>
 <body>
@@ -498,8 +501,16 @@ function renderStats(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(
  $('statBody').innerHTML=`<h2>信用卡 · 分类</h2><div class="card" style="display:flex;align-items:center;gap:16px">
   <svg width="116" height="116" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#ffffff14" stroke-width="6"/>${arcs}</svg>
   <div style="font-size:13px;line-height:2">${leg||'<span style="color:var(--mute)">这个月还没有信用卡记录</span>'}</div></div>
+  <h2>信用卡 · 分类流水</h2>${flowHTML(ym)}
   <h2>月底总结</h2><div class="card" style="display:flex;align-items:center;gap:10px"><img class="kid float" data-k="jewel" src="img/jewel_06.png" style="width:90px">
   <div style="font-size:14px;line-height:1.8">这个月共花 <b>RM${rm0(all)}</b><br>其中日常 <b>RM${rm0(dd)}</b>、信用卡 <b>RM${rm0(tot)}</b><br>存进存钱罐 <b style="color:var(--y)">RM${rm0(jar)}</b>${prev?`<br>比上月${all<=prev?'少':'多'}花 <b style="color:var(--o)">RM${rm0(Math.abs(prev-all))}</b> ${all<=prev?'👏':'😅'}`:''}</div></div>`}
+function flowHTML(ym){const rs=live().filter(r=>isC(r)&&r.date.startsWith(ym)).sort((a,b)=>a.date<b.date?1:-1),g={};rs.forEach(r=>(g[r.category]=g[r.category]||[]).push(r));
+ const tot=rs.reduce((a,r)=>a+(+r.amount||0),0),COL=['#A98BFF','#FF8A3D','#FFC93C','#FF6F9C','#7EE0C3','#6FC3FF'];
+ if(!rs.length)return '<div class="card sub">这个月还没有信用卡记录</div>';
+ return '<div class="card flow">'+Object.entries(g).map(([k,l])=>[k,l,l.reduce((a,r)=>a+(+r.amount||0),0)]).sort((a,b)=>b[2]-a[2]).map(([k,l,v],i)=>
+  `<div class="fh" onclick="this.classList.toggle('on');sfx('tap')"><img src="img/${CATPIC[k]||'jewel_04'}.png"><b>${k}<div class="fbar"><i style="width:${v/tot*100}%;background:${COL[i%COL.length]}"></i></div><small style="color:var(--mute);font-weight:500">${l.length} 笔 · ${Math.round(v/tot*100)}% · 点开看明细</small></b><em>RM${rm(v)}</em></div>
+  <div class="fr">${l.map(r=>`<div><span>${r.date.slice(5).replace('-','/')} ${r.note||''}</span><span>RM${rm(r.amount)}</span></div>`).join('')}</div>`).join('')+
+  `<div class="fh" style="cursor:default;border-top:1px solid #ffffff22"><b>信用卡合计</b><em style="color:var(--p)">RM${rm(tot)}</em></div></div>`}
 function exportCSV(){const rows=[['日期','户口','分类','金额','备注']].concat(live().sort((a,b)=>a.date<b.date?-1:1).map(r=>[r.date,r.account,r.category,r.amount,r.note]));
  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ZOX小本流水.csv';a.click()}
