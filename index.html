@@ -149,6 +149,7 @@ input.note{width:100%;border:1px solid var(--line);border-radius:14px;padding:13
 .flow .fbar{height:5px;border-radius:5px;background:#ffffff10;margin-top:4px;overflow:hidden}.flow .fbar i{display:block;height:100%}
 
 /* 手机优化 */
+.ptr{position:fixed;left:50%;top:0;z-index:40;transform:translate(-50%,-80px);display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-size:13px;font-weight:700;box-shadow:0 6px 20px #0006;pointer-events:none}.ptr img{width:34px}.ptr.go img{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 html,body{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
 body{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text;font-size:16px!important}
@@ -304,6 +305,7 @@ header{padding-top:calc(18px + env(safe-area-inset-top))}
 <div class="sign" id="ask"><div class="box"><img id="askImg" src="img/lumi_18.png" style="width:130px"><q id="askT" style="font-size:16px"></q><small id="askS"></small><div style="display:flex;gap:8px"><button class="cta ghost" onclick="$('ask').classList.remove('on')">取消</button><button class="cta" id="askOk">确定</button></div></div></div>
 <div class="sign fm" id="form"><div class="box"><img id="fmImg" src="img/any_17.png" style="width:110px"><q id="fmT" style="font-size:16px"></q><div id="fmBody"></div><div class="err" id="fmErr"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="fmNo">取消</button><button class="cta" id="fmOk">好了 ✓</button></div></div></div>
 <div class="gbox" id="gbox" onclick="if(this.classList.contains('open'))this.classList.remove('on')"><div><div class="ball"></div><div class="res"><img id="gImg"><b id="gT"></b><small id="gS" style="color:var(--mute)"></small><p style="color:var(--mute);font-size:12px">点一下继续</p></div></div></div>
+<div class="ptr" id="ptr"><img src="img/any_04.png"><span id="ptrT">往下拉刷新</span></div>
 <div class="splash" id="splash"><div><img src="img/icon.png"><b>ZØX<span>小本</span></b></div></div>
 </div>
 
@@ -631,6 +633,18 @@ async function reportCard(){const n=new Date(),d=new Date(n.getFullYear(),n.getM
  x.textAlign='center';x.fillStyle='#FF8A3D';x.font='bold 30px sans-serif';x.fillText(star>=4?'太厉害了！下个月继续 👑':star>=3?'做得不错，再加把劲！':'下个月我们一起努力 💪',360,1050);
  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='ZOX成绩单-'+ym+'.png';a.click();celebrate(star>=4?'any_19':'any_05','成绩单 '+star+' 颗星！已存成图片')}
 
+// 下拉刷新（手机浏览器和主屏幕 App 都能用）
+(()=>{let y0=null,dy=0,busy=false;const P=$('ptr'),T=$('ptrT'),top=()=>(window.scrollY||document.documentElement.scrollTop)<=0;
+ const blocked=e=>e.target.closest('#add,.sign,.gbox,.cele,.acc');
+ addEventListener('touchstart',e=>{y0=!busy&&top()&&!blocked(e)?e.touches[0].clientY:null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0){P.style.transform='translate(-50%,-80px)';return}
+  const d=Math.min(dy*.5,90);P.style.transition='none';P.style.transform=`translate(-50%,${d-50}px)`;T.textContent=dy>120?'放开就刷新 ✨':'往下拉刷新'},{passive:true});
+ addEventListener('touchend',async()=>{if(y0===null)return;y0=null;P.style.transition='transform .3s';
+  if(dy>120){busy=true;P.classList.add('go');P.style.transform='translate(-50%,40px)';T.textContent='同步中…';sfx('woosh');navigator.vibrate&&navigator.vibrate(15);
+   try{await Promise.race([syncNow(true),new Promise(r=>setTimeout(r,6000))])}catch(e){}
+   const r=await navigator.serviceWorker?.getRegistration?.().catch(()=>null);r&&r.update().catch(()=>{});
+   T.textContent='刷新好了！';setTimeout(()=>location.reload(),400)}
+  else P.style.transform='translate(-50%,-80px)'})})();
 function renderAll(){renderAccounts();renderBudget();renderRecent();renderJars();renderStats();renderSync();checkFire();renderGame();renderStk();renderRemind();checkRemind();if($('salView').style.display==='block'){loadSal();renderSal()}}
 
 // 15 图鉴翻牌解锁
