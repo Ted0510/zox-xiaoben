@@ -125,3 +125,29 @@ function saveSalary_(month, rows) {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// ===== 每晚 9 点邮件提醒 =====
+// 第一次设定：选 setupRemind 运行一次（会要邮件权限，按允许）。之后每天自动检查。
+// 想关掉：选 stopRemind 运行一次。
+var APP_URL = 'https://ted0510.github.io/zox-xiaoben/#add';
+function setupRemind() {
+  stopRemind();
+  ScriptApp.newTrigger('nightlyRemind').timeBased().everyDays(1).atHour(21).inTimezone('Asia/Kuala_Lumpur').create();
+}
+function stopRemind() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'nightlyRemind') ScriptApp.deleteTrigger(t); });
+}
+function nightlyRemind() {
+  var today = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+  var done = rows_('流水', ['date', 'account', 'category', 'amount', 'note', 'id', 'void']).some(function (r) { return r.date === today; })
+    || rows_('存取记录', ['date']).some(function (r) { return r.date === today; });
+  if (done) return;                                   // 今天记过了，不打扰
+  MailApp.sendEmail({
+    to: Session.getEffectiveUser().getEmail(),
+    subject: '🚪 Any 在等你记账～',
+    htmlBody: '<div style="font-family:sans-serif;font-size:16px;line-height:1.6">' +
+      '今天还没记账哦！花一分钟记一笔，连续记账的 🔥 才不会断～<br><br>' +
+      '<a href="' + APP_URL + '" style="display:inline-block;background:#FF8A3D;color:#fff;padding:12px 22px;border-radius:14px;text-decoration:none;font-weight:bold">马上记一笔 ✏️</a>' +
+      '<br><br><small style="color:#888">ZØX小本 · 不想收到的话，在 Apps Script 运行 stopRemind</small></div>'
+  });
+}
