@@ -967,14 +967,17 @@ function xmCheck(){const ok=xmRead;$('xmOk').disabled=!ok;$('cHear').classList.t
  $('xmOk').textContent=ok?'我收到了 💝':'请读到最后 📜'}
 function xmFx(){$('xmLights').innerHTML='<i></i>'.repeat(14);$('xmSnow').innerHTML='';for(let i=0;i<30;i++){const s=document.createElement('div');s.className='snow';s.textContent=rnd(['❄','❅','•','✦']);s.style.left=Math.random()*100+'vw';
  s.style.fontSize=(8+Math.random()*12)+'px';s.style.setProperty('--t',(6+Math.random()*8)+'s');s.style.setProperty('--dx',(Math.random()*60-30)+'px');s.style.animationDelay=-Math.random()*10+'s';$('xmSnow').appendChild(s)}}
-// 圣诞信：内容用阿妹的 6 位数密码加密；时间以「服务器时间」为准（改手机日期没用），马来西亚 12/20 下午 1:30 才开
-const XM_OPEN=Date.UTC(2026,11,20,5,30);let XL=null,xmVoice=null;
+// 圣诞信：内容用阿妹的 6 位数密码加密；时间以「服务器时间」为准（改手机日期没用），马来西亚 12/20 上午 10:00 起，要先输入哥的密码、看完信，才能继续用 App
+const XM_OPEN=Date.UTC(2026,11,20,2,0);let XL=null,xmVoice=null;
 async function xmNow(){try{const r=await fetch('./?xt='+Date.now(),{method:'HEAD',cache:'no-store'});const d=r.headers.get('date');return d?new Date(d).getTime():0}catch(e){return 0}}
 async function xmDec(url,pin){const b=new Uint8Array(await (await fetch(url,{cache:'no-store'})).arrayBuffer());const c=crypto.subtle;
  const k=await c.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},await c.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
  return c.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))}
-async function xmGate(force){if(!force&&LS.zoxXmasDone)return xmShowRe();const t=await xmNow();if(!t||t<XM_OPEN){if(force)pop('any_04','还没到 12 月 25 日哦，再等等 🎁');return}
- if(!XL){let pin=LS.zoxXmasPin||'';for(let i=0;i<5&&!XL;i++){if(!pin){const v=await ui('any_19','哥留了一封信给你 💌',[{l:i>=2?'打不开？去问哥哥要密码 😉':i?'密码不对哦，再试一次':'6 位数密码（不知道的话，去问哥哥 😉）',v:'',t:'pin',ph:'••••••',need:1}]);if(!v){pop('any_19','信还在这里等你～不知道密码就去问哥哥 💌');return}pin=v[0]}
+let xmBusy=false;setInterval(()=>{if(!LS.zoxXmasDone&&!xmBusy&&!$('xmas').classList.contains('on'))xmGate(false)},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!LS.zoxXmasDone&&!xmBusy&&!$('xmas').classList.contains('on'))xmGate(false)});
+async function xmGate(force){if(xmBusy)return;xmBusy=true;try{await xmGate2(force)}finally{xmBusy=false}}
+async function xmGate2(force){if(!force&&LS.zoxXmasDone)return xmShowRe();const t=await xmNow();if(!t||t<XM_OPEN){if(force)pop('any_04','还没到时候哦，再等等 🎁');return}
+ if(!XL){let pin=LS.zoxXmasPin||'';for(let i=0;!XL&&(force?i<5:true);i++){if(!pin){const v=await ui('any_19','哥留了一封信给你 💌',[{l:i>=2?'打不开？去问哥哥要密码 😉':i?'密码不对哦，再试一次':'6 位数密码（不知道的话，去问哥哥 😉）',v:'',t:'pin',ph:'••••••',need:1}]);if(!v){pop('any_19','要先打开哥的信才能继续用哦～不知道密码就去问哥哥 💌');if(force)return;await new Promise(z=>setTimeout(z,2200));continue}pin=v[0]}
   try{XL=JSON.parse(new TextDecoder().decode(await xmDec(XMAS.letter,pin)));LS.zoxXmasPin=pin}catch(e){pin=''}}if(!XL){pop('any_19','去问哥哥要密码吧，问到了再打开 App 💌');return}}
  LS.zoxXmasOk='1';xmShowRe();xmasLetter(force)}
 function xmShowRe(){if(!LS.zoxXmasOk)return;$('xmRe').style.display='';const f=$('fest');if(festival()==='xmas'){f.textContent='💌 点这里再看哥的信';f.onclick=()=>xmGate(true)}}
